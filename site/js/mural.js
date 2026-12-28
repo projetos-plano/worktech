@@ -63,7 +63,7 @@
       Nuvem.config(db, (cfg) => {
         aberta = cfg.paredeAberta; aplicarAberta();
         // nesta página a configuração chega ao vivo (dia, Montagem e Perguntas)
-        guardar("config", { dia: cfg.dia, montagemVisivel: cfg.montagemVisivel, perguntasVisiveis: cfg.perguntasVisiveis, siteLiberado: cfg.siteLiberado, botaoRecarregar: cfg.botaoRecarregar, previaEstandes: cfg.previaEstandes, previaPassaporte: cfg.previaPassaporte, minigames: cfg.minigames });
+        guardar("config", { dia: cfg.dia, montagemVisivel: cfg.montagemVisivel, perguntasVisiveis: cfg.perguntasVisiveis, siteLiberado: cfg.siteLiberado, botaoRecarregar: cfg.botaoRecarregar, previaEstandes: cfg.previaEstandes, previaPassaporte: cfg.previaPassaporte, previaApresentacao: cfg.previaApresentacao, minigames: cfg.minigames });
         if (window.aplicarConfigWT) aplicarConfigWT(cfg);
       });
       db.collection("depoimentos").where("visivel", "==", true).limit(LIMITE_VISIVEIS).onSnapshot((snap) => {

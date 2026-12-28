@@ -162,7 +162,7 @@
       $("#c-montagem").checked = c.montagemVisivel; $("#c-perguntas").checked = c.perguntasVisiveis;
       $("#c-liberado").checked = c.siteLiberado;
       $("#c-recarregar").checked = c.botaoRecarregar;
-      $("#c-prev-estandes").checked = c.previaEstandes; $("#c-prev-passaporte").checked = c.previaPassaporte;
+      $("#c-prev-estandes").checked = c.previaEstandes; $("#c-prev-passaporte").checked = c.previaPassaporte; $("#c-prev-apresentacao").checked = c.previaApresentacao;
       $$("[data-mg]").forEach((x) => { x.checked = (c.minigames || {})[x.dataset.mg] !== false; });
       const sit = $("#l-situacao");
       sit.className = "situacao-site " + (c.siteLiberado ? "aberto" : "fechado");
@@ -281,13 +281,13 @@
       montagemVisivel: $("#c-montagem").checked, perguntasVisiveis: $("#c-perguntas").checked, dia: dia,
       siteLiberado: $("#c-liberado").checked,
       botaoRecarregar: $("#c-recarregar").checked,
-      previaEstandes: $("#c-prev-estandes").checked, previaPassaporte: $("#c-prev-passaporte").checked,
+      previaEstandes: $("#c-prev-estandes").checked, previaPassaporte: $("#c-prev-passaporte").checked, previaApresentacao: $("#c-prev-apresentacao").checked,
       minigames: Object.fromEntries($$("[data-mg]").map((x) => [x.dataset.mg, x.checked]))
     }).then(() => { avisar($("#c-msg"), "Salvo. Já vale para todos (quem estiver com a página aberta vê ao recarregar).", "ok"); avisar($("#l-msg"), "Salvo.", "ok"); avisar($("#mg-msg"), "Salvo. Já vale para todos.", "ok"); })
       .catch(() => { ["#c-msg", "#l-msg", "#mg-msg"].forEach((id) => avisar($(id), "Não foi possível salvar. Confira se as regras novas foram publicadas.", "erro")); });
   }
   $("#c-liberado").addEventListener("change", salvarConfig);
-  ["#c-recarregar", "#c-prev-estandes", "#c-prev-passaporte"].forEach((id) => $(id).addEventListener("change", salvarConfig));
+  ["#c-recarregar", "#c-prev-estandes", "#c-prev-apresentacao", "#c-prev-passaporte"].forEach((id) => $(id).addEventListener("change", salvarConfig));
   $$("[data-mg]").forEach((x) => x.addEventListener("change", salvarConfig));
   // prévia: este navegador vê o site completo mesmo fechado
   try { $("#l-previa").checked = localStorage.getItem("wt_previa") === "1"; } catch (e) {}

@@ -9,6 +9,9 @@ window.WT = {
     curso: "Curso Técnico em Informática",
     turmas: ["07", "08", "09"],
     local: "Quadra do colégio",
+    // endereço do site (o QR Code em img/qrcode.svg aponta para ele)
+    site: "https://projetos-plano.github.io/worktech/",
+    siteCurto: "projetos-plano.github.io/worktech",
     // Formato ano, mês, dia. A contagem regressiva usa esta data.
     // O DIA pode ser trocado pelo moderador (Configurações); este é o valor padrão.
     data: "2027-04-26",

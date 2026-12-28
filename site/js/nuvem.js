@@ -37,7 +37,7 @@
       aoMudar({ paredeAberta: c.paredeAberta !== false, inscricoesAbertas: c.inscricoesAbertas !== false,
         montagemVisivel: c.montagemVisivel !== false, perguntasVisiveis: c.perguntasVisiveis !== false, dia: c.dia,
         siteLiberado: c.siteLiberado !== false, botaoRecarregar: c.botaoRecarregar === true,
-        previaEstandes: c.previaEstandes === true, previaPassaporte: c.previaPassaporte === true,
+        previaEstandes: c.previaEstandes === true, previaPassaporte: c.previaPassaporte === true, previaApresentacao: c.previaApresentacao === true,
         minigames: c.minigames || {} });
     }, () => aoMudar({ paredeAberta: true, inscricoesAbertas: true, montagemVisivel: true, perguntasVisiveis: true }));
   }

@@ -13,7 +13,7 @@ Todo o conteúdo vem do documento oficial do projeto e do banner do evento.
 | `atividades.html` (Minigames) | Os jogos: Nome em binário (gera imagem para baixar ou imprimir, em minúsculas, iniciais maiúsculas ou maiúsculas, e tem o desafio de decifrar palavras), Algoritmo humano (4 desafios: fácil, médio, difícil e quase impossível), Bancada de práticas (C, Java, SQL no estilo do gerenciador de banco de dados e teste de software), Uma pequena rede (3 demonstrações para o visitante repetir, cabos animados, luzes do switch e ping), Tradutor do informatiquês, Caça ao phishing com teste de senha e a Mesa Escolha um item ilustrada |
 | `evento.html` (Participe) | Para usar no dia: Passaporte com mapa e imagem para baixar, cronômetro da Montagem relâmpago com ranking, perguntas rápidas por estande, inscrição no sorteio de brindes e Parede de depoimentos |
 | `sorteio_telao.html` | Telão do sorteio para o projetor, controlado pela moderação |
-| `telao.html` | Slides automáticos para TV ou projetor: abertura, mapa, os 9 estandes, jogos e passaporte. Teclas: setas, espaço (pausa) e F (tela cheia) |
+| `telao.html` | Slides automáticos para TV ou projetor: abertura, mapa, os 9 estandes, jogos, passaporte, parede e sorteio, e o QR Code para abrir no celular (também fixo no topo). Na tela Em breve aparece pelo botão Ver a apresentação, quando liberado na moderação. Teclas: setas, espaço (pausa) e F (tela cheia) |
 
 ## Como mudar o conteúdo
 
@@ -79,6 +79,8 @@ python testes/teste_site.py
 ```
 
 O teste abre todas as páginas no computador e no celular, usa cada ferramenta e confere o resultado.
+
+O QR Code do site fica em `site/img/qrcode.svg` e aparece no canto da tela Em breve (em telas grandes) e no telão. Se o endereço do site mudar, gere um QR Code novo e troque também `evento.site` no `dados.js`.
 
 Na moderação, a aba Liberar site tem o botão **Ver site**: abre o site completo numa aba nova, mesmo com o site fechado, sem mudar nada para os visitantes.
 

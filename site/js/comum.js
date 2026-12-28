@@ -156,6 +156,37 @@
     document.addEventListener("focusout", () => document.body.classList.remove("digitando"));
   }
 
+  /* Atalhos que rolam para o lado (Minigames, Participe): no celular ganham setas nas pontas.
+     A barra vai para dentro de uma caixa, que é quem acompanha a rolagem da página. */
+  $$("nav.secoes").forEach((nav) => {
+    const caixa = document.createElement("div");
+    caixa.className = "secoes-caixa";
+    nav.parentNode.insertBefore(caixa, nav);
+    caixa.appendChild(nav);
+    const seta = (lado, rotulo, d) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "secoes-seta " + lado; b.hidden = true;
+      b.setAttribute("aria-label", rotulo);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+      b.addEventListener("click", () => nav.scrollBy({ left: (lado === "esq" ? -1 : 1) * Math.max(120, nav.clientWidth * 0.7), behavior: "smooth" }));
+      caixa.appendChild(b);
+      return b;
+    };
+    const esq = seta("esq", "Ver os atalhos anteriores", "M15 5l-7 7 7 7");
+    const dir = seta("dir", "Ver os próximos atalhos", "M9 5l7 7-7 7");
+    const conferir = () => {
+      const max = nav.scrollWidth - nav.clientWidth;
+      esq.hidden = max <= 4 || nav.scrollLeft <= 4;
+      dir.hidden = max <= 4 || nav.scrollLeft >= max - 4;
+    };
+    nav.addEventListener("scroll", conferir, { passive: true });
+    window.addEventListener("resize", conferir);
+    window.addEventListener("load", conferir);
+    // atalhos podem aparecer ou sumir pela moderação (minigames, montagem, perguntas)
+    try { new MutationObserver(conferir).observe(nav, { subtree: true, attributes: true, attributeFilter: ["hidden", "style", "class"] }); } catch (e) {}
+    conferir(); setTimeout(conferir, 600);
+  });
+
   // Menu do celular
   const botao = $(".abrir-menu"), menu = $(".menu");
   if (botao && menu) {
@@ -193,7 +224,7 @@
     const [ano, mes] = WT.evento.data.split("-");
     WT.evento.data = ano + "-" + mes + "-" + String(dia || diaPadrao).padStart(2, "0");
     WT.evento.dataTexto = (dia === 0 ? "00" : dia) + " de " + WT.evento.mesTexto;
-    WT.config = { dia: dia, montagemVisivel: c.montagemVisivel !== false, perguntasVisiveis: c.perguntasVisiveis !== false, siteLiberado: c.siteLiberado !== false, botaoRecarregar: c.botaoRecarregar === true, previaEstandes: c.previaEstandes === true, previaPassaporte: c.previaPassaporte === true, minigames: (c.minigames && typeof c.minigames === "object") ? c.minigames : {} };
+    WT.config = { dia: dia, montagemVisivel: c.montagemVisivel !== false, perguntasVisiveis: c.perguntasVisiveis !== false, siteLiberado: c.siteLiberado !== false, botaoRecarregar: c.botaoRecarregar === true, previaEstandes: c.previaEstandes === true, previaPassaporte: c.previaPassaporte === true, previaApresentacao: c.previaApresentacao === true, minigames: (c.minigames && typeof c.minigames === "object") ? c.minigames : {} };
     $$("[data-dia]").forEach((el) => { el.textContent = WT.evento.dataTexto; });
     $$("[data-config]").forEach((el) => { el.hidden = WT.config[el.dataset.config] === false; });
     // minigames desligados na moderação somem (seção, atalhos e links), inclusive dos que aparecem depois
@@ -286,11 +317,13 @@
         '<button type="button" class="eb-recarregar" hidden title="Recarregar a página para ver se o site já foi liberado" aria-label="Recarregar a página"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span>recarregar</span></button></div>' +
         '<div class="eb-acoes">' +
         '<button type="button" class="botao claro" id="eb-ver-estandes" data-previa="estandes">' + cadeado + "Ver os estandes</button>" +
-        '<button type="button" class="botao contorno" id="eb-abrir-passaporte" data-previa="passaporte">' + cadeado + "Abrir o passaporte</button>" +
-        '<span class="eb-seta-lugar" data-seta="estandes">' + SETA + '</span><span class="eb-seta-lugar" data-seta="passaporte">' + SETA + "</span>" +
+        '<button type="button" class="botao eb-escuro" id="eb-ver-apresentacao" data-previa="apresentacao">' + cadeado + "Ver a apresentação</button>" +
+        '<button type="button" class="botao claro" id="eb-abrir-passaporte" data-previa="passaporte">' + cadeado + "Abrir o passaporte</button>" +
+        '<span class="eb-seta-lugar" data-seta="estandes">' + SETA + '</span><span class="eb-seta-lugar" data-seta="apresentacao">' + SETA + '</span><span class="eb-seta-lugar" data-seta="passaporte">' + SETA + "</span>" +
         '<p class="eb-logo" id="eb-logo"><span class="eb-logo-texto eb-anim" data-texto="Logo estará disponível para visualização com um clique">Logo estará disponível para visualização com um clique</span></p>' +
         "</div>" +
-        "</div>";
+        "</div>" +
+        '<aside class="eb-qr" aria-label="QR Code do site"><img src="img/qrcode.svg" alt="QR Code para abrir o site do WorkTech" width="120" height="120"><span><b>Abra no celular</b>' + esc(WT.evento.siteCurto || "") + "</span></aside>";
       document.body.appendChild(tela);
       $$(".eb-recarregar", tela).forEach((b) => b.addEventListener("click", () => location.reload()));
       $$("[data-previa]", tela).forEach((b) => b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") !== "true") abrirJanela(b.dataset.previa); }));
@@ -309,7 +342,7 @@
     };
     $$(".eb-recarregar", tela).forEach((b) => { b.hidden = !WT.config.botaoRecarregar; });
     // cada botão da cena 4 só abre quando a moderação libera
-    [["#eb-ver-estandes", WT.config.previaEstandes], ["#eb-abrir-passaporte", WT.config.previaPassaporte]].forEach(([id, livre]) => {
+    [["#eb-ver-estandes", WT.config.previaEstandes], ["#eb-ver-apresentacao", WT.config.previaApresentacao], ["#eb-abrir-passaporte", WT.config.previaPassaporte]].forEach(([id, livre]) => {
       const b = $(id);
       b.setAttribute("aria-disabled", livre ? "false" : "true");
       b.tabIndex = livre ? 0 : -1;
@@ -317,8 +350,9 @@
       b.title = livre ? "" : "Disponível em breve";
     });
     // o aviso e as setas só aparecem para os botões ainda trancados
-    $("#eb-logo").hidden = WT.config.previaEstandes && WT.config.previaPassaporte;
+    $("#eb-logo").hidden = WT.config.previaEstandes && WT.config.previaPassaporte && WT.config.previaApresentacao;
     $('[data-seta="estandes"]').classList.toggle("sumida", WT.config.previaEstandes);
+    $('[data-seta="apresentacao"]').classList.toggle("sumida", WT.config.previaApresentacao);
     $('[data-seta="passaporte"]').classList.toggle("sumida", WT.config.previaPassaporte);
     tela.classList.toggle("com-recarregar", !!WT.config.botaoRecarregar);
     // data no formato 26/04/2027 (00/04/2027 enquanto o dia não foi definido)
@@ -362,13 +396,13 @@
       paradaPassaporte.forEach(clearTimeout); paradaPassaporte = [];
       document.removeEventListener("keydown", tecla);
       j.remove(); agendarCena();
-      const volta = $(tipo === "estandes" ? "#eb-ver-estandes" : "#eb-abrir-passaporte"); if (volta) volta.focus();
+      const volta = $({ estandes: "#eb-ver-estandes", apresentacao: "#eb-ver-apresentacao" }[tipo] || "#eb-abrir-passaporte"); if (volta) volta.focus();
     };
     const tecla = (ev) => { if (ev.key === "Escape") fechar(); };
     document.addEventListener("keydown", tecla);
     $(".eb-fechar", j).addEventListener("click", fechar);
     j.addEventListener("click", (ev) => { if (ev.target === j) fechar(); });
-    if (tipo === "estandes") janelaEstandes(miolo); else janelaPassaporte(miolo);
+    if (tipo === "estandes") janelaEstandes(miolo); else if (tipo === "apresentacao") janelaApresentacao(miolo); else janelaPassaporte(miolo);
     $(".eb-fechar", j).focus();
   }
 
@@ -397,6 +431,12 @@
       if (gEl) mostrar(gEl); else if (!ev.target.closest(".eb-balao")) { balao.hidden = true; $$(".parada-g", caixa).forEach((x) => x.classList.remove("ativa")); }
     });
     caixa.addEventListener("keydown", (ev) => { const gEl = ev.target.closest(".parada-g"); if (gEl && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); mostrar(gEl); } });
+  }
+
+  /* A apresentação é o próprio modo telão, numa moldura 16:9 dentro da janela */
+  function janelaApresentacao(miolo) {
+    miolo.innerHTML = '<p class="eb-j-selo">Em breve</p><h2>A apresentação do WorkTech</h2><p class="eb-j-sub">É o que vai passar no telão da quadra no dia do evento.</p>' +
+      '<div class="eb-j-tela"><iframe src="telao.html?embutido" title="Apresentação do WorkTech" allow="fullscreen" allowfullscreen></iframe></div>';
   }
 
   function janelaPassaporte(miolo) {
@@ -604,6 +644,7 @@
       if (f.botaoRecarregar) c.botaoRecarregar = f.botaoRecarregar.booleanValue;
       if (f.previaEstandes) c.previaEstandes = f.previaEstandes.booleanValue;
       if (f.previaPassaporte) c.previaPassaporte = f.previaPassaporte.booleanValue;
+      if (f.previaApresentacao) c.previaApresentacao = f.previaApresentacao.booleanValue;
       if (f.minigames && f.minigames.mapValue) { c.minigames = {}; const m = f.minigames.mapValue.fields || {}; Object.keys(m).forEach((k) => { c.minigames[k] = m[k].booleanValue; }); }
       guardar("config", c); aplicarConfig(c);
     }).catch(() => { /* sem internet: fica a cópia guardada */ });

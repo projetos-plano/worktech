@@ -10,7 +10,7 @@
     const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
     const dias = Math.round((new Date(a, m - 1, d) - hoje) / 86400000);
     if (WT.config && WT.config.dia === 0) return "Data a definir";
-    return dias > 1 ? "Faltam " + dias + " dias" : dias === 1 ? "É amanhã" : dias === 0 ? "É hoje" : "Obrigado pela visita";
+    return dias > 1 ? "Faltam " + dias + " dias" : dias === 1 ? "É amanhã" : dias === 0 ? "É hoje" : "Já aconteceu";
   }
 
   /* ---------- slides: [html, segundos] ---------- */
@@ -24,7 +24,7 @@
 
   slides.push([() =>
     '<div class="tl-duas"><div><p class="tl-rotulo">Como funciona</p><h1 class="tl-h uma-linha" style="font-size:calc(var(--u) * 5)">Siga do 1 ao 9</h1>' +
-    '<p class="tl-p">O percurso faz um U pela quadra, do mais básico ao mais avançado. Em cada estande, os alunos mostram, explicam e propõem uma atividade rápida.</p></div>' +
+    '<p class="tl-p">O percurso faz um U pela quadra, do mais básico ao mais avançado. Em cada estande, os alunos mostram, explicam e propõem uma atividade rápida. Nas duas curvas ficam os computadores para praticar.</p></div>' +
     mapaPercurso() + "</div>", 12]);
 
   WT.estandes.forEach((e, i) => {
@@ -48,9 +48,16 @@
     '<p class="tl-p">Abra a página do WorkTech no celular, toque no número de cada estande e acompanhe no mapa o que falta.</p>', 9]);
 
   slides.push([() =>
-    '<p class="tl-rotulo">Colégio Plano · Curso Técnico em Informática · Turmas 07 - 08 - 09</p>' +
-    '<h1 class="tl-h uma-linha" style="font-size:calc(var(--u) * 7.4)">Obrigado pela visita!</h1>' +
-    '<p class="tl-p">Esperamos que você tenha gostado de conhecer o mundo da informática de perto. Os alunos do Curso Técnico em Informática agradecem a sua presença no WorkTech.</p>', 10]);
+    '<p class="tl-rotulo">No fim da visita</p><h1 class="tl-h">Deixe a sua opinião e concorra a brindes</h1>' +
+    '<div class="tl-jogos tl-dois"><div><small>Parede de depoimentos</small>Conte o que você mais gostou e cole o seu bilhete na parede</div>' +
+    '<div><small>Sorteio de brindes</small>Inscreva-se pelo celular e acompanhe o sorteio ao vivo na quadra</div></div>', 10]);
+
+  // QR Code grande: o jeito mais rápido de abrir o site no celular
+  slides.push([() =>
+    '<div class="tl-qr-slide"><img src="img/qrcode.svg" alt="QR Code do site do WorkTech" width="330" height="330"><div>' +
+    '<p class="tl-rotulo">Aponte a câmera do celular</p><h1 class="tl-h">Abra o WorkTech no seu celular</h1>' +
+    '<p class="tl-p">Passaporte, minigames, parede de depoimentos e sorteio de brindes, tudo na mesma página.</p>' +
+    '<p class="tl-site">' + esc(WT.evento.siteCurto || "") + "</p></div></div>", 12]);
 
   /* ---------- controle ---------- */
   let atual = 0, pausado = false, timer = 0, troca = 0;
@@ -132,6 +139,9 @@
   // Relógio no topo
   const hora = () => { const d = new Date(); $("#tl-hora").textContent = dois(d.getHours()) + ":" + dois(d.getMinutes()); };
   hora(); setInterval(hora, 15000);
+
+  // ?embutido: dentro da janela da tela Em breve, sem o botão Sair
+  if (/[?&]embutido\b/.test(location.search)) tl.classList.add("embutido");
 
   mostrar(0);
 })();

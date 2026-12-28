@@ -285,7 +285,7 @@ html.em-breve-ativo body > *:not(#em-breve) { visibility: hidden; }
 .eb-contador-c4 div { padding: 12px 8px; }
 #em-breve.com-recarregar .eb-contador-c4 { width: min(100%, 640px); }
 /* botões da cena 4 com as setas subindo até eles e o aviso digitado em binário */
-.eb-acoes { display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 12px; margin-top: 6px; }
+.eb-acoes { display: grid; grid-template-columns: auto auto auto; justify-content: center; column-gap: 12px; margin-top: 6px; }
 .eb-acoes .botao { gap: 8px; min-height: 54px; padding: 0 24px; font-size: 17px; }
 .eb-acoes .botao svg { display: none; }
 .eb-acoes .botao.trancado { cursor: default; }
@@ -293,8 +293,11 @@ html.em-breve-ativo body > *:not(#em-breve) { visibility: hidden; }
 .eb-acoes .botao:hover { transform: translateY(-2px); }
 .eb-acoes .botao.contorno { color: #fff; border-color: #fff; }
 .eb-acoes .botao.contorno:hover { background: rgba(255, 255, 255, .1); }
+.eb-acoes .botao.eb-escuro { background: var(--preto); color: #fff; border: 1.5px solid #fff; }
+.eb-acoes .botao.eb-escuro:hover { background: #11151d; }
 .eb-seta-lugar { grid-row: 2; display: grid; justify-items: center; height: 52px; padding-top: 6px; overflow: hidden; }
-.eb-seta-lugar[data-seta="estandes"] { grid-column: 1; } .eb-seta-lugar[data-seta="passaporte"] { grid-column: 2; }
+.eb-seta-lugar[data-seta="estandes"] { grid-column: 1; } .eb-seta-lugar[data-seta="apresentacao"] { grid-column: 2; } .eb-seta-lugar[data-seta="passaporte"] { grid-column: 3; }
+.eb-seta-lugar[data-seta="apresentacao"] .eb-seta { animation-delay: .12s; }
 .eb-seta-lugar.sumida svg { visibility: hidden; }
 .eb-seta { overflow: visible; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; animation: eb-seta-subir 3s cubic-bezier(.2, .8, .3, 1) infinite; }
 .eb-seta-lugar[data-seta="passaporte"] .eb-seta { animation-delay: .25s; }
@@ -315,6 +318,17 @@ html.em-breve-ativo body > *:not(#em-breve) { visibility: hidden; }
 .eb-fechar:hover { background: rgba(255, 255, 255, .15); }
 .eb-j-selo { display: inline-block; margin: 0 0 8px; background: #fff; color: var(--azul); font: 800 14px var(--titulo); padding: 4px 12px; border-radius: 4px; }
 .eb-janela-caixa h2 { font-size: clamp(26px, 3.4vw, 40px); margin: 0 0 6px; }
+/* apresentação: o telão numa moldura 16:9 */
+.eb-janela-caixa.eb-j-apresentacao { width: min(1180px, 100%); }
+.eb-j-tela { position: relative; aspect-ratio: 16 / 9; margin-top: 14px; border: 1px solid #22345e; background: #050608; }
+.eb-j-tela iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* QR Code do site no canto da tela Em breve (só em telas largas: no celular a pessoa já está no site) */
+.eb-qr { position: absolute; right: clamp(16px, 2vw, 32px); bottom: clamp(16px, 2.4vh, 32px); z-index: 2; display: grid; grid-template-columns: 96px auto; gap: 12px; align-items: center;
+  padding: 10px 14px 10px 10px; background: rgba(5, 6, 8, .82); border: 1px solid #22345e; border-radius: 4px; }
+.eb-qr img { width: 96px; height: 96px; display: block; border-radius: 2px; }
+.eb-qr span { display: grid; gap: 2px; font: 500 13px var(--texto); color: #aab3c5; }
+.eb-qr b { font: 700 15px var(--titulo); color: #fff; }
+@media (max-width: 1099px), (max-height: 699px) { .eb-qr { display: none; } }
 .eb-j-sub { color: #c9d3e8; margin: 0 0 18px; max-width: 60ch; }
 .eb-j-mapa { position: relative; max-width: 720px; margin: 0 auto; }
 .eb-j-mapa svg { width: 100%; height: auto; display: block; }
@@ -386,7 +400,7 @@ html.em-breve-ativo body > *:not(#em-breve) { visibility: hidden; }
   .eb-acoes { grid-template-columns: minmax(0, 1fr); width: min(340px, 100%); row-gap: 10px; }
   .eb-acoes .botao { grid-column: 1; }
   .eb-seta-lugar[data-seta] { grid-column: 1; grid-row: auto; height: 44px; padding: 0; }
-  .eb-seta-lugar[data-seta="passaporte"] { display: none; }
+  .eb-seta-lugar[data-seta="passaporte"], .eb-seta-lugar[data-seta="apresentacao"] { display: none; }
   .eb-seta-lugar.sumida svg { visibility: visible; }
   .eb-logo { grid-row: auto; }
   .eb-logo-texto { white-space: normal; font-size: 14px; line-height: 1.4; }
@@ -426,12 +440,21 @@ html.em-breve-ativo body > *:not(#em-breve) { visibility: hidden; }
 .secoes a { flex: none; padding: 10px 16px; border-radius: 4px; background: var(--branco); border: 1px solid var(--linha); text-decoration: none; color: var(--preto); font-weight: 600; font-size: 15px; }
 .secoes a:hover { border-color: var(--azul); color: var(--azul); }
 /* o primeiro bloco logo abaixo dos atalhos começa mais perto */
-.secoes + .faixa { padding-top: clamp(28px, 3.6vw, 52px); }
-@media (min-width: 900px) { .secoes { position: sticky; top: 67px; z-index: 40; } }
+.secoes + .faixa, .secoes-caixa + .faixa { padding-top: clamp(28px, 3.6vw, 52px); }
+.secoes-caixa { position: relative; }
+@media (min-width: 900px) { .secoes-caixa { position: sticky; top: 67px; z-index: 40; } }
+.secoes-seta { display: none; }
 .sem-quebra { white-space: nowrap; }
 @media (max-width: 899px) {
   /* no celular o submenu também acompanha a rolagem, logo abaixo do topo */
-  .secoes { position: sticky; top: 66px; z-index: 40; padding: 10px 16px; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; justify-content: flex-start; }
+  .secoes-caixa { position: sticky; top: 66px; z-index: 40; }
+  .secoes { padding: 10px 16px; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; justify-content: flex-start; }
+  /* setas nas pontas da barra: aparecem só quando há atalhos escondidos daquele lado */
+  .secoes-seta { display: grid; place-items: center; position: absolute; top: 1px; bottom: 1px; width: 44px; border: 0; padding: 0; cursor: pointer; color: var(--preto); z-index: 1; }
+  .secoes-seta[hidden] { display: none; }
+  .secoes-seta.esq { left: 0; background: linear-gradient(90deg, var(--gelo) 60%, rgba(243, 245, 249, 0)); justify-items: start; padding-left: 6px; }
+  .secoes-seta.dir { right: 0; background: linear-gradient(270deg, var(--gelo) 60%, rgba(243, 245, 249, 0)); justify-items: end; padding-right: 6px; }
+  .secoes-seta svg { width: 28px; height: 28px; padding: 4px; background: var(--preto); border-radius: 4px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   /* centraliza quando cabe; rola para o lado quando não cabe */
   .secoes::before, .secoes::after { content: ""; margin: auto; }
   .secoes::-webkit-scrollbar { display: none; }
