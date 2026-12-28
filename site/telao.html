@@ -37,6 +37,14 @@ body { background: #050608; color: #fff; overflow: hidden; }
 .tl-jogos.tl-dois div { font-size: calc(var(--u) * 2.2); line-height: 1.3; padding: calc(var(--u) * 2.2); }
 .tl-jogos.tl-dois div small { font-size: calc(var(--u) * 1.5); }
 .tl.embutido .tl-ctrl a { display: none; }
+.tl-vire { display: none; }
+@media (orientation: portrait) and (max-width: 700px) {
+  .tl-vire { display: flex; position: fixed; left: 12px; right: 12px; bottom: 84px; z-index: 5; align-items: center; gap: 10px; margin: 0; padding: 12px 14px; border-radius: 4px;
+    background: var(--azul-vivo); color: #fff; font: 700 15px var(--texto); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+  .tl-vire svg { width: 30px; height: 30px; flex: none; animation: tl-girar 2.4s ease-in-out infinite; }
+}
+@keyframes tl-girar { 0%, 30% { transform: rotate(0); } 55%, 100% { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { .tl-vire svg { animation: none; } }
 .tl-topo .tl-marca b { font: 800 calc(var(--u) * 2.4) var(--titulo); color: #fff; } .tl-topo .tl-marca b span { color: var(--azul-vivo); }
 .tl-palco { position: relative; padding: 0 calc(var(--u) * 6); display: grid; align-items: center; min-height: 0; overflow: hidden; }
 .tl-slide { transition: opacity .6s ease, transform .6s ease; }
@@ -86,6 +94,7 @@ body { background: #050608; color: #fff; overflow: hidden; }
     <div class="tl-marca"><span id="tl-hora"></span><b>Work<span>Tech</span></b>
       <div class="tl-qr"><img src="img/qrcode.svg" alt="QR Code do site do WorkTech" width="120" height="120"><span>Abra no<br>celular</span></div></div>
   </header>
+  <p class="tl-vire" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 9a9 9 0 0 1 4-6M21 15a9 9 0 0 1-4 6"/></svg>Vire o celular na horizontal para ver melhor</p>
   <main class="tl-palco">
     <div class="tl-slide" id="tl-slide" aria-live="polite">
       <p class="tl-rotulo">Colégio Plano · Curso Técnico em Informática</p>

@@ -187,6 +187,52 @@
     conferir(); setTimeout(conferir, 600);
   });
 
+  /* Compartilhar o site: no celular abre a folha de compartilhar do próprio aparelho (WhatsApp, Instagram...);
+     onde não houver, abre um painel com o link, Copiar link e WhatsApp. */
+  const ICO_COMP = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>';
+  window.WT_ICO_COMP = ICO_COMP;
+  window.compartilharSite = async function () {
+    const url = (WT.evento && WT.evento.site) || location.href.split(/[?#]/)[0].replace(/[^/]*$/, "");
+    const d = { title: "WorkTech · Colégio Plano", text: "Vem ver o WorkTech, a feira de tecnologia do Curso Técnico em Informática do Colégio Plano!", url: url };
+    if (navigator.share) {
+      try { await navigator.share(d); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    painelCompartilhar(d);
+  };
+  function painelCompartilhar(d) {
+    const velho = $(".compart"); if (velho) velho.remove();
+    const p = document.createElement("div");
+    p.className = "compart";
+    p.innerHTML = '<div class="compart-caixa" role="dialog" aria-modal="true" aria-labelledby="compart-t">' +
+      '<h2 id="compart-t">Compartilhe com um amigo</h2><p>Mande o link do WorkTech para quem também vai gostar.</p>' +
+      '<input type="text" readonly value="' + esc(d.url) + '" aria-label="Link do WorkTech">' +
+      '<div class="compart-botoes"><button type="button" class="botao primario" data-c="copiar">Copiar link</button>' +
+      '<a class="botao escuro" data-c="whats" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(d.text + " " + d.url) + '">WhatsApp</a>' +
+      '<button type="button" class="botao contorno" data-c="fechar">Fechar</button></div><p class="compart-msg" role="status"></p></div>';
+    document.body.appendChild(p);
+    const fechar = () => { p.remove(); document.removeEventListener("keydown", esc_); };
+    const esc_ = (e) => { if (e.key === "Escape") fechar(); };
+    document.addEventListener("keydown", esc_);
+    p.addEventListener("click", (e) => { if (e.target === p) fechar(); });
+    $('[data-c="fechar"]', p).addEventListener("click", fechar);
+    $('[data-c="copiar"]', p).addEventListener("click", () => {
+      const campo = $("input", p), ok = () => { $(".compart-msg", p).textContent = "Link copiado! Agora é só colar onde quiser."; };
+      const velhoJeito = () => { campo.select(); try { document.execCommand("copy"); ok(); } catch (e) { $(".compart-msg", p).textContent = "Selecione o link acima e copie."; } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(d.url).then(ok, velhoJeito); else velhoJeito();
+    });
+    $('[data-c="copiar"]', p).focus();
+  }
+  // botão no topo das páginas públicas
+  $$(".topo .miolo").forEach((m) => {
+    if ($(".compartilhar-topo", m)) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "compartilhar-topo";
+    b.innerHTML = ICO_COMP + "<span>Compartilhar</span>";
+    b.setAttribute("aria-label", "Compartilhar o site do WorkTech");
+    b.addEventListener("click", () => window.compartilharSite());
+    m.appendChild(b);
+  });
+
   // Menu do celular
   const botao = $(".abrir-menu"), menu = $(".menu");
   if (botao && menu) {
@@ -322,10 +368,12 @@
         '<span class="eb-seta-lugar" data-seta="estandes">' + SETA + '</span><span class="eb-seta-lugar" data-seta="apresentacao">' + SETA + '</span><span class="eb-seta-lugar" data-seta="passaporte">' + SETA + "</span>" +
         '<p class="eb-logo" id="eb-logo"><span class="eb-logo-texto eb-anim" data-texto="Logo estará disponível para visualização com um clique">Logo estará disponível para visualização com um clique</span></p>' +
         "</div>" +
+        '<p class="eb-compartilhar"><button type="button" class="botao" id="eb-compartilhar">' + (window.WT_ICO_COMP || "") + "Compartilhe com um amigo</button></p>" +
         "</div>" +
         '<aside class="eb-qr" aria-label="QR Code do site"><img src="img/qrcode.svg" alt="QR Code para abrir o site do WorkTech" width="120" height="120"><span><b>Abra no celular</b>' + esc(WT.evento.siteCurto || "") + "</span></aside>";
       document.body.appendChild(tela);
       $$(".eb-recarregar", tela).forEach((b) => b.addEventListener("click", () => location.reload()));
+      $("#eb-compartilhar", tela).addEventListener("click", () => window.compartilharSite && window.compartilharSite());
       $$("[data-previa]", tela).forEach((b) => b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") !== "true") abrirJanela(b.dataset.previa); }));
       cenaAtual = 1; trocando = false;
       agendarCena();
@@ -436,6 +484,7 @@
   /* A apresentação é o próprio modo telão, numa moldura 16:9 dentro da janela */
   function janelaApresentacao(miolo) {
     miolo.innerHTML = '<p class="eb-j-selo">Em breve</p><h2>A apresentação do WorkTech</h2><p class="eb-j-sub">É o que vai passar no telão da quadra no dia do evento.</p>' +
+      '<p class="eb-vire"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 9a9 9 0 0 1 4-6M21 15a9 9 0 0 1-4 6"/></svg>Vire o celular na horizontal para ver melhor</p>' +
       '<div class="eb-j-tela"><iframe src="telao.html?embutido" title="Apresentação do WorkTech" allow="fullscreen" allowfullscreen></iframe></div>';
   }
 

@@ -753,6 +753,31 @@ def rodar():
         pg.keyboard.press("ArrowLeft"); pg.wait_for_timeout(900)
         checar("telão: penúltimo slide fala da parede e do sorteio", "Parede de depoimentos" in pg.inner_text("#tl-slide") and "Sorteio de brindes" in pg.inner_text("#tl-slide"))
 
+        # compartilhar: botão no topo de todas as páginas públicas e painel com o link
+        pc = nav.new_page(viewport={"width": 1366, "height": 900}); pc.route("**/fonts.*/**", lambda r: r.abort())
+        pc.add_init_script("try { Object.defineProperty(Navigator.prototype, 'share', { value: undefined, configurable: true }); } catch (e) {}")
+        for pag in ["index", "estandes", "atividades", "evento"]:
+            pc.goto(URL + pag + ".html"); pc.wait_for_timeout(500)
+            checar("compartilhar: botão no topo em " + pag, pc.is_visible(".topo .compartilhar-topo"))
+        pc.click(".topo .compartilhar-topo"); pc.wait_for_timeout(300)
+        checar("compartilhar: sem a folha do aparelho, abre o painel com o link do site", pc.is_visible(".compart") and pc.input_value(".compart input") == "https://projetos-plano.github.io/worktech/")
+        checar("compartilhar: painel tem WhatsApp com o link", "wa.me" in pc.get_attribute('.compart [data-c="whats"]', "href") and "projetos-plano.github.io" in pc.get_attribute('.compart [data-c="whats"]', "href"))
+        pc.keyboard.press("Escape"); pc.wait_for_timeout(200)
+        checar("compartilhar: Esc fecha o painel", pc.locator(".compart").count() == 0)
+        pc.goto(URL + "index.html?embreve"); pc.wait_for_timeout(800)
+        checar("compartilhar: tela Em breve tem o botão Compartilhe com um amigo", pc.locator("#eb-compartilhar").count() == 1 and "Compartilhe com um amigo" in pc.inner_text("#eb-compartilhar"))
+        pc.close()
+
+        # telão no celular em pé: aviso para virar
+        cv = nav.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True); cv.route("**/fonts.*/**", lambda r: r.abort())
+        pv = cv.new_page(); pv.goto(URL + "telao.html"); pv.wait_for_timeout(700)
+        checar("telão no celular em pé: aviso para virar o celular", pv.is_visible(".tl-vire") and "Vire o celular" in pv.inner_text(".tl-vire"))
+        pv.set_viewport_size({"width": 844, "height": 390}); pv.wait_for_timeout(300)
+        checar("telão no celular deitado: o aviso some", pv.is_hidden(".tl-vire"))
+        pm2 = cv.new_page(); pm2.goto(URL + "index.html"); pm2.wait_for_timeout(600)
+        checar("celular: Compartilhar no canto direito do topo", pm2.is_visible(".topo .compartilhar-topo") and pm2.evaluate("document.querySelector('.compartilhar-topo').getBoundingClientRect().right") > 360)
+        cv.close()
+
         # setas da barra de atalhos no celular
         cm = nav.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True); cm.route("**/fonts.*/**", lambda r: r.abort())
         pm = cm.new_page(); pm.goto(URL + "atividades.html"); pm.wait_for_timeout(900)

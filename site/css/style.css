@@ -106,6 +106,39 @@ label { font-weight: 600; display: block; margin-bottom: 6px; }
 .etiqueta.definida { background: #dff3e7; color: #135c32; }
 .escura .etiqueta.variavel { background: #18233a; color: #b9cdff; }
 
+/* ---------- compartilhar ---------- */
+.compartilhar-topo { margin-left: 8px; flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #2c3546; border-radius: 4px; background: none; color: var(--branco); font: 600 15px var(--texto); cursor: pointer; }
+.compartilhar-topo svg { width: 18px; height: 18px; }
+.compartilhar-topo:hover, .compartilhar-topo:focus-visible { border-color: var(--azul-vivo); background: #000; }
+@media (max-width: 700px) {
+  body.com-abas .compartilhar-topo { margin-left: auto; min-height: 40px; padding: 0 12px; font-size: 14px; }
+}
+.compart { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 16px; background: rgba(5, 6, 8, .72); }
+.compart-caixa { width: min(440px, 100%); background: var(--branco); color: var(--preto); border-radius: 4px; padding: 24px; display: grid; gap: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
+.compart-caixa h2 { font-size: 24px; margin: 0; }
+.compart-caixa p { margin: 0; color: #4a5568; }
+.compart-caixa input { width: 100%; font: 600 15px var(--mono); }
+.compart-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.compart-msg { min-height: 1.4em; font-weight: 600; color: var(--azul) !important; }
+/* tela Em breve: compartilhar embaixo do aviso */
+.eb-compartilhar { margin: 18px 0 0; display: flex; justify-content: center; }
+.eb-compartilhar .botao { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .5); gap: 10px; }
+.eb-compartilhar .botao:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
+.eb-compartilhar svg { width: 18px; height: 18px; }
+/* apresentação no celular: aviso para virar e telão do tamanho da tela deitada */
+.eb-vire { display: none; }
+@media (orientation: portrait) and (max-width: 700px) {
+  .eb-vire { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; padding: 10px 12px; border: 1px dashed #3d5a9e; border-radius: 4px; color: #d6e2ff; font-weight: 600; font-size: 14px; }
+  .eb-vire svg { width: 28px; height: 28px; flex: none; animation: eb-girar 2.4s ease-in-out infinite; }
+}
+@keyframes eb-girar { 0%, 30% { transform: rotate(0); } 55%, 100% { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { .eb-vire svg { animation: none; } }
+@media (orientation: landscape) and (max-height: 520px) {
+  .eb-janela-caixa.eb-j-apresentacao { padding: 10px 12px; max-height: 100vh; }
+  .eb-j-apresentacao h2, .eb-j-apresentacao .eb-j-sub, .eb-j-apresentacao .eb-j-selo { display: none; }
+  .eb-j-tela { margin: 0 auto; width: min(100%, calc((100vh - 24px) * 16 / 9)); }
+}
+
 /* ---------- rodapé ---------- */
 .rodape { background: var(--preto); color: #c6cddb; padding: 56px max(5vw, 16px) 32px; border-top: 1px solid var(--linha-esc); }
 .rodape .miolo { max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px; }
