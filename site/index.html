@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkTech Colégio Plano</title>
+<meta name="claude:search" content="Site do WorkTech, feira de tecnologia do Curso Técnico em Informática do Colégio Plano. Mostra o percurso em U dos nove estandes na quadra, os jogos interativos e as ferramentas para usar no dia. Visual preto, branco e azul escuro com mapa da quadra.">
+<meta name="description" content="WorkTech: feira de tecnologia do Curso Técnico em Informática do Colégio Plano, com estandes apresentados pelos alunos.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone.png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/icone180.png">
+<meta name="wt-portao" content="1">
+<script>try{if(/[?&]embreve\b/.test(location.search)||(JSON.parse(localStorage.getItem("wt_config")||"{}").siteLiberado===false&&localStorage.getItem("wt_previa")!=="1"))document.documentElement.classList.add("em-breve-ativo")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="index.html" aria-label="Colégio Plano, página inicial do WorkTech">
+      <img src="img/logo-plano.png" alt="Colégio Plano" width="262" height="102">
+      <span>Work<b>Tech</b></span>
+    </a>
+    <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="index.html" aria-current="page">Início</a>
+      <a href="estandes.html">Estandes</a>
+      <a href="atividades.html">Minigames</a>
+      <a href="evento.html">Participe</a>
+    </nav>
+  </div>
+</header>
+<main>
+<style>
+.heroi { background: var(--preto); color: var(--branco); position: relative; overflow: hidden; padding: clamp(24px, 3.2vw, 44px) clamp(16px, 3.5vw, 64px) clamp(32px, 4vw, 56px); }
+.heroi::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 500px at 78% 40%, rgba(47, 99, 224, .30), transparent 65%), radial-gradient(500px 300px at 0% 100%, rgba(11, 42, 111, .55), transparent 70%); }
+.heroi .miolo { position: relative; max-width: 1680px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 80px); align-items: center; }
+.heroi figure { margin: 0; padding-top: 8px; }
+.heroi .selo { display: inline-flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; color: #c9d3e8; font-size: 15px; margin-bottom: 14px; }
+.heroi .selo b { color: var(--branco); }
+.heroi h1 { font-size: clamp(60px, 9.4vw, 172px); line-height: .95; letter-spacing: -.035em; margin-bottom: 22px; }
+/* navegação da abertura: Meu passaporte em destaque e, abaixo, as três páginas */
+.nav-heroi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.nav-heroi a { position: relative; display: grid; align-content: start; gap: 6px; padding: 16px 16px 18px; border-radius: 4px; color: #fff; text-decoration: none;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .16); transition: transform .2s, background .2s, border-color .2s; }
+.nav-heroi a:hover { transform: translateY(-3px); background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .5); }
+.nav-heroi a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.nav-heroi b { font: 800 19px/1.15 var(--titulo); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nav-heroi b::after { content: "→"; font-weight: 700; transition: transform .2s; }
+.nav-heroi a:hover b::after { transform: translateX(4px); }
+.nav-heroi span { color: #c9d3e8; font-size: 14.5px; line-height: 1.45; }
+.nav-heroi .nh-pass { grid-column: 1 / -1; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 4px 18px; padding: 20px 22px;
+  background: linear-gradient(120deg, var(--azul-vivo), #1d47b8); border-color: transparent; box-shadow: 0 14px 40px rgba(47, 99, 224, .35); }
+.nav-heroi .nh-pass:hover { background: linear-gradient(120deg, #3c70ee, #2251c9); border-color: #fff; }
+.nav-heroi .nh-pass i { grid-row: span 2; width: 64px; height: 64px; border-radius: 50%; border: 3px dashed #fff; display: grid; place-items: center; font: 800 15px var(--titulo); font-style: normal; transform: rotate(-8deg); }
+.nav-heroi .nh-pass b { font-size: 24px; }
+.nav-heroi .nh-pass span { color: #eaf0ff; font-size: 16px; }
+@media (min-width: 1500px) { .nav-heroi { gap: 16px; } .nav-heroi a { padding: 20px 20px 22px; } .nav-heroi b { font-size: 22px; } .nav-heroi span { font-size: 16px; } .nav-heroi .nh-pass { padding: 26px 28px; } .nav-heroi .nh-pass b { font-size: 28px; } .nav-heroi .nh-pass span { font-size: 18px; } .heroi .selo { font-size: 17px; } }
+@media (max-width: 600px) {
+  /* celular: passaporte em destaque e as três páginas como botões curtos lado a lado */
+  .nav-heroi { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .nav-heroi a { padding: 12px 8px; justify-items: center; text-align: center; min-height: 52px; align-content: center; }
+  .nav-heroi a:not(.nh-pass) span { display: none; }
+  .nav-heroi a:not(.nh-pass) b { font-size: 15px; justify-content: center; }
+  .nav-heroi a:not(.nh-pass) b::after { display: none; }
+  .nav-heroi .nh-pass { justify-items: start; text-align: left; }
+  .nav-heroi .nh-pass { grid-template-columns: 52px minmax(0, 1fr); padding: 18px 16px; gap: 4px 14px; }
+  .nav-heroi .nh-pass i { width: 52px; height: 52px; font-size: 13px; }
+  .nav-heroi .nh-pass b { font-size: 21px; }
+  .nav-heroi .nh-pass span { font-size: 15px; }
+}
+.heroi h1 span { color: var(--azul-vivo); }
+.mapa-legenda { text-align: center; font-size: 14px; color: var(--cinza-claro); margin: 8px 0 0; }
+@media (max-width: 880px) { .heroi .miolo { grid-template-columns: minmax(0, 1fr); } }
+.heroi .selo i { font-style: normal; }
+@media (max-width: 600px) {
+  .heroi .selo { display: grid; gap: 2px; font-size: 15px; margin-bottom: 12px; }
+  .heroi .selo i { display: none; }
+}
+
+.faixa-pass { background: linear-gradient(135deg, #0b2a6f, #081a45 55%, #050608); color: var(--branco); padding: clamp(40px, 6vw, 80px) max(5vw, 16px); border-top: 1px solid #1b3470; position: relative; overflow: hidden; }
+.faixa-pass::before { content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; border: 50px solid rgba(47, 99, 224, .14); pointer-events: none; }
+.faixa-pass .miolo { position: relative; max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.pp-story { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.pp-story figcaption { color: #aab3c5; font-size: 14px; text-align: center; }
+.pp-selo { display: inline-block; background: var(--branco); color: var(--azul); font: 700 13px var(--texto); padding: 5px 12px; border-radius: 4px; margin-bottom: 12px; }
+.faixa-pass h2 { font-size: clamp(30px, 4vw, 46px); margin-bottom: 10px; }
+.faixa-pass p { color: #d6dcea; margin: 0 0 22px; max-width: 60ch; font-size: 18px; }
+.pp-carimbos { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(6px, 1vw, 12px); max-width: 760px; }
+.pp-carimbos button { aspect-ratio: 1; border-radius: 50%; border: 2px dashed #6d86c4; background: rgba(255, 255, 255, .03); color: #fff; font: 800 clamp(18px, 2.4vw, 28px) var(--titulo); cursor: pointer; transition: transform .2s, background .2s, border-color .2s; min-width: 0; padding: 0; }
+.pp-carimbos button:hover { border-color: #fff; background: rgba(255, 255, 255, .08); }
+.pp-carimbos button[aria-pressed="true"] { background: var(--azul-vivo); border: 3px solid #fff; transform: rotate(-8deg); }
+.pp-barra { height: 10px; border-radius: 4px; background: rgba(255, 255, 255, .12); overflow: hidden; margin-top: 20px; max-width: 760px; }
+.pp-barra div { height: 100%; width: 0; background: #fff; transition: width .3s; }
+.pp-conta { font-weight: 700; font-size: 17px; margin: 12px 0 0 !important; color: #fff !important; }
+.pp-baixar { margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .15); max-width: 760px; }
+.pp-baixar label { font-weight: 700; }
+.pp-baixar label span { font-weight: 400; color: #aab3c5; }
+.pp-linha { display: flex; flex-wrap: wrap; gap: 10px; }
+.pp-linha input { flex: 1 1 240px; background: #0f141d; color: #fff; border-color: #3a4c7d; }
+.pp-dica { font-size: 15px !important; margin: 10px 0 0 !important; }
+.pp-completo { display: inline-block; margin-top: 10px; color: #b9cdff; font-weight: 600; }
+@media (max-width: 820px) { .faixa-pass .miolo { grid-template-columns: minmax(0, 1fr); } .pp-story { order: 2; } }
+@media (max-width: 520px) { .pp-carimbos { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* ---------- destaque: Parede de depoimentos e Sorteio de brindes ---------- */
+.destaques { background: var(--gelo); padding-block: clamp(40px, 6vw, 88px); }
+.destaques .cabeca { margin-bottom: 24px; }
+.destaques h2 { font-size: clamp(28px, 3.6vw, 44px); margin: 0; }
+.dest-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.dest { position: relative; overflow: hidden; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 22px; align-items: center; padding: 26px; border-radius: 4px; text-decoration: none; color: #fff;
+  background: var(--preto); border: 1px solid #1f2634; box-shadow: 0 14px 34px rgba(5, 6, 8, .16); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.dest:hover { transform: translateY(-3px); border-color: var(--azul-vivo); box-shadow: 0 20px 44px rgba(5, 6, 8, .26); }
+.dest:focus-visible { outline: 3px solid var(--azul-vivo); outline-offset: 4px; }
+.dest-arte { position: relative; width: 120px; height: 110px; display: block; }
+.dest-arte svg { width: 100%; height: 100%; }
+.bil { position: absolute; width: 74px; height: 62px; border-radius: 4px; background: #fff; box-shadow: 0 8px 18px rgba(0, 0, 0, .3); display: grid; align-content: start; gap: 7px; padding: 14px 10px 0; }
+.bil::before { content: ""; position: absolute; top: -5px; left: 50%; width: 24px; height: 10px; margin-left: -12px; background: rgba(157, 184, 255, .85); border-radius: 2px; }
+.bil em { display: block; height: 5px; border-radius: 3px; background: #c9d4ee; }
+.bil em:last-child { width: 60%; }
+.b1 { left: 0; top: 6px; transform: rotate(-8deg); }
+.b2 { left: 42px; top: 0; transform: rotate(6deg); background: #dfe7ff; }
+.b3 { left: 26px; top: 46px; transform: rotate(-2deg); }
+.dest-txt { display: grid; gap: 6px; }
+.dest-selo { justify-self: start; font: 700 12.5px var(--texto); letter-spacing: .02em; padding: 4px 10px; border-radius: 4px; background: var(--azul-vivo); color: #fff; }
+.dest b { font: 800 clamp(22px, 2.2vw, 28px)/1.15 var(--titulo); }
+.dest-desc { color: #c3cad8; font-size: 16px; line-height: 1.5; }
+.dest-ir { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 46px; padding: 0 18px; border-radius: 4px; background: #fff; color: var(--preto); font-weight: 700; }
+.dest-ir::after { content: "→"; transition: transform .2s; }
+.dest:hover .dest-ir::after { transform: translateX(4px); }
+@media (max-width: 900px) { .dest-grade { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .dest { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 18px 16px; border-radius: 4px; }
+  .dest-arte { width: 76px; height: 72px; }
+  .dest-parede .dest-arte { transform: scale(.64); transform-origin: top left; width: 120px; height: 112px; margin: 0 -44px -40px 0; }
+  .dest-desc { font-size: 14.5px; }
+  .dest-ir { min-height: 42px; padding: 0 14px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .dest, .dest-ir::after { transition: none; } }
+</style>
+
+<section class="heroi">
+  <div class="miolo">
+    <div>
+      <p class="selo"><b>Colégio Plano</b> <span>Curso Técnico em Informática</span><i aria-hidden="true">·</i><span class="sem-quebra">Turmas 07 - 08 - 09</span></p>
+      <h1>Work<span>Tech</span></h1>
+      <nav class="nav-heroi" aria-label="Comece por aqui">
+        <a class="nh-pass" href="#passaporte-inicio"><i aria-hidden="true">1 a 9</i><b>Meu passaporte</b><span>Carimbe cada estande que visitar, complete os 9 e baixe a imagem do seu passaporte para compartilhar.</span></a>
+        <a href="estandes.html"><b>Estandes</b><span>O que cada um dos 9 mostra.</span></a>
+        <a href="atividades.html"><b>Minigames</b><span>Jogos para testar no celular.</span></a>
+        <a href="evento.html"><b>Participe</b><span>Depoimentos e sorteio de brindes.</span></a>
+      </nav>
+    </div>
+
+    <figure>
+      <div data-mapa></div>
+      <figcaption class="mapa-legenda">Siga do 1 ao 9 pela quadra. Toque em um número para ver o estande.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="faixa destaques" id="destaques" aria-labelledby="dest-titulo">
+  <div class="miolo">
+    <div class="cabeca">
+      <h2 id="dest-titulo">No fim da visita</h2>
+      <p class="sub">Deixe a sua opinião e concorra a brindes. Leva menos de um minuto.</p>
+    </div>
+    <div class="dest-grade">
+      <a class="dest dest-parede" href="evento.html#parede">
+        <span class="dest-arte" aria-hidden="true">
+          <i class="bil b1"><em></em><em></em><em></em></i>
+          <i class="bil b2"><em></em><em></em></i>
+          <i class="bil b3"><em></em><em></em><em></em></i>
+        </span>
+        <span class="dest-txt">
+          <span class="dest-selo">Sua opinião</span>
+          <b>Parede de depoimentos</b>
+          <span class="dest-desc">Conte o que você mais gostou no WorkTech e cole o seu bilhete na parede.</span>
+          <span class="dest-ir">Deixar meu depoimento</span>
+        </span>
+      </a>
+      <a class="dest dest-sorteio" href="evento.html#sorteio">
+        <span class="dest-arte" aria-hidden="true">
+          <svg viewBox="0 0 96 96"><rect x="14" y="40" width="68" height="44" rx="6" fill="#fff"/><rect x="8" y="28" width="80" height="16" rx="5" fill="#dfe7ff"/><rect x="42" y="28" width="12" height="56" fill="#2f63e0"/><path d="M48 28c-6-14-24-16-24-5 0 7 14 7 24 5zm0 0c6-14 24-16 24-5 0 7-14 7-24 5z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="dest-txt">
+          <span class="dest-selo">Brindes</span>
+          <b>Sorteio de brindes</b>
+          <span class="dest-desc">Inscreva-se uma vez pelo celular e acompanhe o sorteio ao vivo na quadra.</span>
+          <span class="dest-ir">Entrar no sorteio</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="faixa-pass" id="passaporte-inicio">
+  <div class="miolo">
+    <figure class="pp-story">
+      <div class="story" id="pp-story"></div>
+      <figcaption>Assim o seu passaporte fica nos stories</figcaption>
+    </figure>
+    <div class="pp-corpo">
+      <span class="pp-selo">Use durante a visita</span>
+      <h2>Seu passaporte do WorkTech</h2>
+      <p>Passou por um estande? Toque no número dele aqui embaixo. Complete os 9 e baixe a imagem do seu passaporte.</p>
+      <div class="pp-carimbos" id="pp-carimbos" role="group" aria-label="Estandes visitados"></div>
+      <div class="pp-barra"><div id="pp-barra"></div></div>
+      <p class="pp-conta" id="pp-conta"></p>
+      <div class="pp-baixar">
+        <label for="pp-nome">Seu nome na imagem <span>(opcional)</span></label>
+        <div class="pp-linha">
+          <input type="text" id="pp-nome" maxlength="24" placeholder="Digite o seu nome" autocomplete="off">
+          <button class="botao claro" type="button" id="pp-baixar">Baixar meu passaporte</button>
+        </div>
+        <p class="pp-dica">Coloque o seu nome para baixar a imagem e compartilhar no Instagram, no WhatsApp e em outras redes sociais.</p>
+        <p class="msg" id="pp-msg" role="status"></p>
+        <a class="pp-completo" href="evento.html#passaporte">Abrir o passaporte completo, com o mapa da quadra</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<footer class="rodape">
+  <div class="miolo">
+    <div>
+      <img src="img/logo-plano.png" alt="Colégio Plano" width="262" height="102">
+      <p>WorkTech: venha ver de perto, testar e aprender sobre o mundo da informática. Estandes apresentados pelos alunos do Curso Técnico em Informática, na quadra do Colégio Plano.</p>
+    </div>
+    <div>
+      <h4>Navegar</h4>
+      <a href="index.html">Início</a>
+      <a href="estandes.html">Estandes</a>
+      <a href="atividades.html">Minigames</a>
+      <a href="evento.html">Participe</a>
+    </div>
+    <div>
+      <h4>Participe</h4>
+      <a href="evento.html#passaporte">Passaporte</a>
+      <a href="evento.html#parede">Parede de depoimentos</a>
+      <a href="evento.html#sorteio">Sorteio de brindes</a>
+      <a href="atividades.html">Jogos</a>
+    </div>
+  </div>
+  <div class="final">
+    <span>Colégio Plano · Curso Técnico em Informática · <span class="sem-quebra">Turmas 07 - 08 - 09</span></span>
+    <span><a class="link-telao" href="telao.html">Modo telão</a> <span data-dia>26 de abril</span> · Quadra do colégio <a class="acesso-discreto" href="admin.html" aria-label="Acesso restrito">•</a></span>
+  </div>
+</footer>
+<script src="js/dados.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/logo64.js"></script>
+<script src="js/moderacao.js"></script>
+<script src="js/passaporte_img.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>

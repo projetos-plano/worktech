@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telão do WorkTech</title>
+<meta name="claude:search" content="Modo telão do WorkTech: slides automáticos com os nove estandes para exibir em TV ou projetor, com pausa, navegação e tela cheia.">
+<meta name="description" content="WorkTech: feira de tecnologia do Curso Técnico em Informática do Colégio Plano, com estandes apresentados pelos alunos.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone.png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/icone180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<style>
+/* Telão: tudo escala por --u, que acompanha a tela 16:9 (funciona em janela e em tela cheia) */
+html, body { height: 100%; }
+body { background: #050608; color: #fff; overflow: hidden; }
+.tl { --u: min(1vw, 1.78vh); position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background:
+  radial-gradient(60% 70% at 88% 12%, rgba(32, 72, 170, .28), transparent 70%),
+  radial-gradient(50% 60% at 0% 100%, rgba(11, 42, 111, .35), transparent 70%), #050608; }
+.tl.sem-cursor { cursor: none; }
+.tl-topo { display: flex; align-items: center; justify-content: space-between; gap: 2em; padding: calc(var(--u) * 2.4) calc(var(--u) * 4); }
+.tl-topo img { height: calc(var(--u) * 5.2); width: auto; }
+.tl-topo .tl-marca { display: flex; align-items: baseline; gap: calc(var(--u) * 2); font: 700 calc(var(--u) * 1.6) var(--texto); color: #aab3c5; }
+.tl-topo .tl-marca b { font: 800 calc(var(--u) * 2.4) var(--titulo); color: #fff; } .tl-topo .tl-marca b span { color: var(--azul-vivo); }
+.tl-palco { position: relative; padding: 0 calc(var(--u) * 6); display: grid; align-items: center; min-height: 0; overflow: hidden; }
+.tl-slide { transition: opacity .6s ease, transform .6s ease; }
+.tl-slide.saindo { opacity: 0; transform: translateY(calc(var(--u) * 1.2)); }
+.tl-rotulo { font: 600 calc(var(--u) * 1.6) var(--texto); color: #8fb0ff; margin: 0 0 calc(var(--u) * 1.4); }
+.tl-h { font: 800 calc(var(--u) * 6) / 1.02 var(--titulo); letter-spacing: -.02em; margin: 0; max-width: 18ch; }
+.uma-linha { white-space: nowrap; max-width: none !important; }
+.tl-frase { font: 700 calc(var(--u) * 3.4) / 1.2 var(--titulo); color: #8fb0ff; margin: calc(var(--u) * 1.6) 0 0; }
+.tl-h.gigante { font-size: calc(var(--u) * 11); } .tl-h span { color: var(--azul-vivo); }
+.tl-p { font: 400 calc(var(--u) * 2.1) / 1.4 var(--texto); color: #d6dcea; max-width: 46ch; margin: calc(var(--u) * 2) 0 0; }
+.tl-fatos { display: flex; gap: calc(var(--u) * 1.6); margin-top: calc(var(--u) * 3.4); flex-wrap: wrap; }
+.tl-fatos div { border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04); border-radius: 4px; padding: calc(var(--u) * 1.2) calc(var(--u) * 2); }
+.tl-fatos small { display: block; font-size: calc(var(--u) * 1.2); color: #aab3c5; }
+.tl-fatos strong { font: 700 calc(var(--u) * 2) var(--titulo); }
+.tl-duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: calc(var(--u) * 5); align-items: center; }
+.tl-duas .mapa { width: 100%; max-height: 64vh; }
+.tl-estande { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: calc(var(--u) * 5); align-items: center; }
+.tl-estande .tl-h { font-size: calc(var(--u) * 4.4); max-width: 22ch; }
+.tl-estande .tl-p { font-size: calc(var(--u) * 1.8); margin-top: calc(var(--u) * 1.4); }
+.tl-escala { transform-origin: left center; }
+.tl-grande { font: 800 calc(var(--u) * 21) / .8 var(--titulo); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: calc(var(--u) * .28) var(--azul-vivo); }
+.tl-lista { list-style: none; margin: calc(var(--u) * 2) 0 0; padding: 0; display: grid; gap: calc(var(--u) * .7); }
+.tl-lista li { font: 500 calc(var(--u) * 1.7) var(--texto); color: #e2e7f2; display: flex; gap: calc(var(--u) * 1.2); align-items: baseline; }
+.tl-lista li::before { content: ""; flex: none; width: calc(var(--u) * .8); height: calc(var(--u) * .8); background: var(--azul-vivo); border-radius: 2px; transform: translateY(-.1em); }
+.tl-prox { margin-top: calc(var(--u) * 2.2); font: 600 calc(var(--u) * 1.5) var(--texto); color: #8a93a6; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: calc(var(--u) * 1.4); }
+.tl-prox b { color: #fff; }
+.tl-jogos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 1.4); margin-top: calc(var(--u) * 3); }
+.tl-jogos div { border: 1px solid rgba(255, 255, 255, .14); border-radius: 4px; padding: calc(var(--u) * 1.6); font: 700 calc(var(--u) * 1.8) var(--titulo); background: rgba(255, 255, 255, .03); }
+.tl-jogos div small { display: block; font: 500 calc(var(--u) * 1.2) var(--texto); color: #8fb0ff; margin-bottom: calc(var(--u) * .4); }
+.tl-base { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: calc(var(--u) * 2.4); align-items: center; padding: calc(var(--u) * 2) calc(var(--u) * 4) calc(var(--u) * 2.6); }
+.tl-conta { font: 700 calc(var(--u) * 1.4) var(--mono); color: #aab3c5; }
+.tl-trilho { height: 3px; background: rgba(255, 255, 255, .1); border-radius: 3px; overflow: hidden; }
+.tl-barra { height: 100%; width: 0; background: var(--azul-vivo); }
+.tl-barra.correndo { animation: encher var(--dur) linear forwards; }
+.tl.pausado .tl-barra { animation-play-state: paused; }
+@keyframes encher { to { width: 100%; } }
+.tl-ctrl { display: flex; gap: 8px; transition: opacity .4s; }
+.tl.quieto .tl-ctrl { opacity: 0; pointer-events: none; }
+.tl-ctrl button, .tl-ctrl a { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 4px; border: 1px solid #2c3546; background: rgba(5, 6, 8, .7); color: #fff; font: 600 15px var(--texto); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.tl-ctrl button:hover, .tl-ctrl a:hover { border-color: var(--azul-vivo); }
+@media (max-aspect-ratio: 1/1) { .tl-duas, .tl-estande { grid-template-columns: minmax(0, 1fr); } .tl-grande { font-size: calc(var(--u) * 16); } .tl-jogos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+<div class="tl" id="tl">
+  <header class="tl-topo">
+    <img src="img/logo-plano.png" alt="Colégio Plano" width="262" height="102">
+    <div class="tl-marca"><span id="tl-hora"></span><b>Work<span>Tech</span></b></div>
+  </header>
+  <main class="tl-palco">
+    <div class="tl-slide" id="tl-slide" aria-live="polite">
+      <p class="tl-rotulo">Colégio Plano · Curso Técnico em Informática</p>
+      <h1 class="tl-h">Venha conhecer o mundo da informática de perto!</h1>
+    </div>
+  </main>
+  <footer class="tl-base">
+    <span class="tl-conta" id="tl-conta">01 / 01</span>
+    <div class="tl-trilho"><div class="tl-barra" id="tl-barra"></div></div>
+    <div class="tl-ctrl">
+      <button type="button" id="t-ant" aria-label="Anterior">‹</button>
+      <button type="button" id="t-pausa">Pausar</button>
+      <button type="button" id="t-prox" aria-label="Próximo">›</button>
+      <button type="button" id="t-cheia">Tela cheia</button>
+      <a href="evento.html">Sair</a>
+    </div>
+  </footer>
+</div>
+<script src="js/dados.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/telao.js"></script>
+</body>
+</html>

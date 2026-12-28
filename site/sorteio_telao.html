@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telão do sorteio</title>
+<meta name="claude:search" content="Telão do sorteio de brindes do WorkTech para projetar: nomes girando e o sorteado revelado ao vivo pela moderação.">
+<meta name="description" content="WorkTech: feira de tecnologia do Curso Técnico em Informática do Colégio Plano, com estandes apresentados pelos alunos.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone.png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/icone180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<style>
+/* Telão do sorteio: mesma linguagem do modo telão, tudo escala por --u */
+html, body { height: 100%; }
+body { background: #050608; color: #fff; overflow: hidden; }
+.st { --u: min(1vw, 1.78vh); position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background:
+  radial-gradient(60% 70% at 50% 45%, rgba(32, 72, 170, .32), transparent 70%),
+  radial-gradient(40% 50% at 0% 100%, rgba(11, 42, 111, .4), transparent 70%), #050608; }
+.st.sem-cursor { cursor: none; }
+.st-topo { display: flex; align-items: center; justify-content: space-between; gap: 2em; padding: calc(var(--u) * 2.4) calc(var(--u) * 4); }
+.st-topo img { height: calc(var(--u) * 5.2); width: auto; }
+.st-topo .st-marca { font: 800 calc(var(--u) * 2.4) var(--titulo); } .st-topo .st-marca span { color: var(--azul-vivo); }
+.st-palco { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 calc(var(--u) * 6); min-height: 0; }
+.st-rotulo { font: 600 calc(var(--u) * 2) var(--texto); color: #8fb0ff; margin: 0 0 calc(var(--u) * 1); }
+.st-titulo { font: 800 calc(var(--u) * 3.8) / 1.05 var(--titulo); margin: 0 0 calc(var(--u) * 2.2); }
+.st-caixa { position: relative; width: min(100%, calc(var(--u) * 92)); padding: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 3.4); border-radius: 4px; flex: none; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .14); overflow: hidden; }
+.st-caixa::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(47, 99, 224, .25), transparent); transform: translateX(-100%); }
+.st.girando .st-caixa::before { animation: varrer .9s linear infinite; }
+@keyframes varrer { to { transform: translateX(100%); } }
+.st-ordem { display: inline-block; font: 800 calc(var(--u) * 1.8) var(--titulo); background: var(--azul-vivo); border-radius: 4px; padding: calc(var(--u) * .5) calc(var(--u) * 1.8); margin-bottom: calc(var(--u) * 1.6); visibility: hidden; }
+.st.revelado .st-ordem { visibility: visible; }
+.st-nome { font: 800 calc(var(--u) * 7.6) / 1.05 var(--titulo); letter-spacing: -.02em; min-height: 1.1em; overflow-wrap: anywhere; }
+.st.girando .st-nome { color: #c9d6ff; filter: blur(.4px); }
+.st.revelado .st-nome { animation: revelar .7s cubic-bezier(.2, 1.4, .4, 1); text-shadow: 0 0 calc(var(--u) * 4) rgba(47, 99, 224, .8); }
+@keyframes revelar { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.st-curso { font: 600 calc(var(--u) * 2.4) var(--texto); color: #aab3c5; margin-top: calc(var(--u) * 1.2); min-height: 1.3em; }
+.st-confete { position: absolute; inset: 0; pointer-events: none; }
+.st-confete i { position: absolute; top: -10%; width: calc(var(--u) * .9); height: calc(var(--u) * 1.6); border-radius: 2px; animation: cair 2.6s ease-in forwards; }
+@keyframes cair { to { transform: translateY(130vh) rotate(720deg); opacity: .2; } }
+.st-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 1); margin-top: calc(var(--u) * 2.2); max-height: calc(var(--u) * 8); overflow: hidden; max-width: calc(var(--u) * 120); }
+.st-lista span { font: 600 calc(var(--u) * 1.5) var(--texto); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 4px; padding: calc(var(--u) * .5) calc(var(--u) * 1.4); }
+.st-lista b { color: #8fb0ff; margin-right: .4em; }
+.st-base { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: calc(var(--u) * 2) calc(var(--u) * 4) calc(var(--u) * 2.6); }
+.st-estado { font: 600 calc(var(--u) * 1.4) var(--texto); color: #8a93a6; }
+.st-ctrl { display: flex; gap: 8px; transition: opacity .4s; }
+.st.quieto .st-ctrl { opacity: 0; pointer-events: none; }
+.st-ctrl button, .st-ctrl a { min-height: 44px; padding: 0 14px; border-radius: 4px; border: 1px solid #2c3546; background: rgba(5, 6, 8, .7); color: #fff; font: 600 15px var(--texto); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .st-confete { display: none; } }
+</style>
+
+<div class="st" id="st">
+  <header class="st-topo">
+    <img src="img/logo-plano.png" alt="Colégio Plano" width="262" height="102">
+    <span class="st-marca">Work<span>Tech</span></span>
+  </header>
+  <main class="st-palco">
+    <p class="st-rotulo">Colégio Plano · Curso Técnico em Informática · Turmas 07 - 08 - 09</p>
+    <h1 class="st-titulo">Sorteio de brindes</h1>
+    <div class="st-caixa">
+      <div class="st-ordem" id="st-ordem">1º sorteado</div>
+      <div class="st-nome" id="st-nome" aria-live="polite">Aguardando o sorteio</div>
+      <div class="st-curso" id="st-curso"></div>
+      <div class="st-confete" id="st-confete" aria-hidden="true"></div>
+    </div>
+    <div class="st-lista" id="st-lista"></div>
+  </main>
+  <footer class="st-base">
+    <span class="st-estado" id="st-estado">Conectando…</span>
+    <div class="st-ctrl">
+      <button type="button" id="st-cheia">Tela cheia</button>
+    </div>
+  </footer>
+</div>
+<script src="js/dados.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/vendor/firebase-app-compat.js"></script>
+<script src="js/vendor/firebase-auth-compat.js"></script>
+<script src="js/vendor/firebase-firestore-compat.js"></script>
+<script src="js/nuvem.js"></script>
+<script src="js/sorteio_telao.js"></script>
+</body>
+</html>

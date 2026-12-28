@@ -1,0 +1,20 @@
+# capturas de tela e pacotes gerados durante o trabalho
+shots/
+partes/
+*.zip
+
+# arquivos do sistema e do editor
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
+*.pyc
+node_modules/
+
+# nunca vão para o GitHub: chaves, senhas e arquivos de serviço
+.env
+.env.*
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+firebase-debug.log
+.firebase/

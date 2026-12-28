@@ -1,0 +1,214 @@
+rules_version = '2';
+
+// WorkTech | regras do Firestore (geradas por ferramentas/gerar_regras.js; não edite à mão)
+// Coleções:
+//   depoimentos/{id}                 bilhetes da Parede de depoimentos (públicos)
+//   depoimentos/{id}/denuncias/{u}    uma denúncia por aparelho
+//   limites/{u}                      hora do último bilhete de cada aparelho (1 a cada 30 s)
+//   participantes/{u}                inscrições do sorteio (telefone: só o moderador lê)
+//   sorteados/{id}                   resultado do sorteio (público, sem telefone)
+//   config/site                      site liberado, parede e inscrições abertas, seções visíveis e dia (leitura pública)
+//   telao/sorteio                    o que o telão do sorteio mostra (público, sem telefone)
+//   admin/sessao                     aparelhos com a moderação aberta (até 4)
+//   moderadores/{uid}                quem modera (criado à mão no console; o site não grava)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Mesma normalização do site: minúsculas, sem acento, números e símbolos viram letras
+    function normal(s) {
+      return s.lower()
+        .replace('[áàâãä]', 'a')
+        .replace('[éèêë]', 'e')
+        .replace('[íìîï]', 'i')
+        .replace('[óòôõö]', 'o')
+        .replace('[úùûü]', 'u')
+        .replace('ç', 'c')
+        .replace('[1!|]', 'i')
+        .replace('0', 'o')
+        .replace('3', 'e')
+        .replace('[4@]', 'a')
+        .replace('[5$]', 's')
+        .replace('7', 't');
+    }
+
+    // true se o texto não tem palavra proibida (letras soltas ou texto todo junto)
+    function semPalavrao(s) {
+      let t = ' ' + normal(s) + ' ';
+      let junto = normal(s).replace('[^a-z]', '');
+      return !t.matches('(?s).*[^a-z]((?:p+[uv]+t+a+|p+[^a-z]+[uv]+[^a-z]+t+[^a-z]+a+)[a-z]*|(?:p+[uv]+t+o+|p+[^a-z]+[uv]+[^a-z]+t+[^a-z]+o+)[a-z]*|(?:p+[uv]+t+[iy]+n+h+|p+[^a-z]+[uv]+[^a-z]+t+[^a-z]+[iy]+[^a-z]+n+[^a-z]+h+)[a-z]*|(?:[ck]+a+r+a+l+h+|[ck]+[^a-z]+a+[^a-z]+r+[^a-z]+a+[^a-z]+l+[^a-z]+h+)[a-z]*|(?:p+o+r+r+a+|p+[^a-z]+o+[^a-z]+r+[^a-z]+r+[^a-z]+a+)[a-z]*|(?:b+[uv]+[ck]+e+t+|b+[^a-z]+[uv]+[^a-z]+[ck]+[^a-z]+e+[^a-z]+t+)[a-z]*|(?:b+o+[ck]+e+t+|b+[^a-z]+o+[^a-z]+[ck]+[^a-z]+e+[^a-z]+t+)[a-z]*|(?:x+o+x+o+t+|x+[^a-z]+o+[^a-z]+x+[^a-z]+o+[^a-z]+t+)[a-z]*|(?:x+o+t+a+|x+[^a-z]+o+[^a-z]+t+[^a-z]+a+)(e?[sz])?|(?:x+e+r+e+[ck]+|x+[^a-z]+e+[^a-z]+r+[^a-z]+e+[^a-z]+[ck]+)[a-z]*|(?:p+[iy]+r+o+[ck]+|p+[^a-z]+[iy]+[^a-z]+r+[^a-z]+o+[^a-z]+[ck]+)[a-z]*|(?:p+[iy]+[ck]+a+|p+[^a-z]+[iy]+[^a-z]+[ck]+[^a-z]+a+)(e?[sz])?|(?:[ck]+a+[ck]+e+t+e+|[ck]+[^a-z]+a+[^a-z]+[ck]+[^a-z]+e+[^a-z]+t+[^a-z]+e+)[a-z]*|(?:p+e+n+[iy]+[sz]+|p+[^a-z]+e+[^a-z]+n+[^a-z]+[iy]+[^a-z]+[sz]+)(e?[sz])?|(?:v+a+g+[iy]+n+a+|v+[^a-z]+a+[^a-z]+g+[^a-z]+[iy]+[^a-z]+n+[^a-z]+a+)(e?[sz])?|(?:[sz]+e+x+o+|[sz]+[^a-z]+e+[^a-z]+x+[^a-z]+o+)(e?[sz])?|(?:[sz]+e+x+[uv]+a+l+|[sz]+[^a-z]+e+[^a-z]+x+[^a-z]+[uv]+[^a-z]+a+[^a-z]+l+)[a-z]*|(?:[sz]+e+x+[iy]+|[sz]+[^a-z]+e+[^a-z]+x+[^a-z]+[iy]+)(e?[sz])?|(?:t+r+a+n+[sz]+a+r+|t+[^a-z]+r+[^a-z]+a+[^a-z]+n+[^a-z]+[sz]+[^a-z]+a+[^a-z]+r+)(e?[sz])?|(?:t+r+a+n+[sz]+o+[uv]+|t+[^a-z]+r+[^a-z]+a+[^a-z]+n+[^a-z]+[sz]+[^a-z]+o+[^a-z]+[uv]+)(e?[sz])?)[^a-z].*')
+        && !t.matches('(?s).*[^a-z]((?:t+r+a+n+[sz]+a+n+d+o+|t+[^a-z]+r+[^a-z]+a+[^a-z]+n+[^a-z]+[sz]+[^a-z]+a+[^a-z]+n+[^a-z]+d+[^a-z]+o+)(e?[sz])?|(?:t+r+a+n+[sz]+a+|t+[^a-z]+r+[^a-z]+a+[^a-z]+n+[^a-z]+[sz]+[^a-z]+a+)(e?[sz])?|(?:f+o+d+|f+[^a-z]+o+[^a-z]+d+)[a-z]*|(?:f+u+d+|f+[^a-z]+u+[^a-z]+d+)[a-z]*|(?:p+[uv]+n+h+e+t+|p+[^a-z]+[uv]+[^a-z]+n+[^a-z]+h+[^a-z]+e+[^a-z]+t+)[a-z]*|(?:[sz]+[iy]+r+[iy]+r+[iy]+[ck]+a+|[sz]+[^a-z]+[iy]+[^a-z]+r+[^a-z]+[iy]+[^a-z]+r+[^a-z]+[iy]+[^a-z]+[ck]+[^a-z]+a+)[a-z]*|(?:b+o+q+[uv]+e+t+e+|b+[^a-z]+o+[^a-z]+q+[^a-z]+[uv]+[^a-z]+e+[^a-z]+t+[^a-z]+e+)[a-z]*|(?:t+e+[sz]+a+o+|t+[^a-z]+e+[^a-z]+[sz]+[^a-z]+a+[^a-z]+o+)(e?[sz])?|(?:t+e+[sz]+[uv]+d+|t+[^a-z]+e+[^a-z]+[sz]+[^a-z]+[uv]+[^a-z]+d+)[a-z]*|(?:n+[uv]+d+e+|n+[^a-z]+[uv]+[^a-z]+d+[^a-z]+e+)[a-z]*|(?:p+o+r+n+|p+[^a-z]+o+[^a-z]+r+[^a-z]+n+)[a-z]*|(?:x+v+[iy]+d+e+o+|x+[^a-z]+v+[^a-z]+[iy]+[^a-z]+d+[^a-z]+e+[^a-z]+o+)[a-z]*|(?:o+r+g+[iy]+a+|o+[^a-z]+r+[^a-z]+g+[^a-z]+[iy]+[^a-z]+a+)[a-z]*|(?:e+[sz]+t+[uv]+p+r+|e+[^a-z]+[sz]+[^a-z]+t+[^a-z]+[uv]+[^a-z]+p+[^a-z]+r+)[a-z]*|(?:b+[uv]+n+d+a+|b+[^a-z]+[uv]+[^a-z]+n+[^a-z]+d+[^a-z]+a+)[a-z]*|(?:[sz]+[uv]+r+[uv]+b+a+|[sz]+[^a-z]+[uv]+[^a-z]+r+[^a-z]+[uv]+[^a-z]+b+[^a-z]+a+)[a-z]*|(?:q+[uv]+e+n+g+a+|q+[^a-z]+[uv]+[^a-z]+e+[^a-z]+n+[^a-z]+g+[^a-z]+a+)[a-z]*|(?:v+[iy]+b+r+a+d+o+r+|v+[^a-z]+[iy]+[^a-z]+b+[^a-z]+r+[^a-z]+a+[^a-z]+d+[^a-z]+o+[^a-z]+r+)[a-z]*|(?:b+a+[ck]+a+n+a+l+|b+[^a-z]+a+[^a-z]+[ck]+[^a-z]+a+[^a-z]+n+[^a-z]+a+[^a-z]+l+)[a-z]*|(?:f+e+t+[iy]+[ck]+h+e+|f+[^a-z]+e+[^a-z]+t+[^a-z]+[iy]+[^a-z]+[ck]+[^a-z]+h+[^a-z]+e+)[a-z]*)[^a-z].*')
+        && !t.matches('(?s).*[^a-z]((?:e+r+o+t+[iy]+[ck]+|e+[^a-z]+r+[^a-z]+o+[^a-z]+t+[^a-z]+[iy]+[^a-z]+[ck]+)[a-z]*|(?:m+a+[sz]+t+[uv]+r+b+|m+[^a-z]+a+[^a-z]+[sz]+[^a-z]+t+[^a-z]+[uv]+[^a-z]+r+[^a-z]+b+)[a-z]*|(?:r+o+l+a+|r+[^a-z]+o+[^a-z]+l+[^a-z]+a+)(e?[sz])?|(?:r+o+l+a+[sz]+|r+[^a-z]+o+[^a-z]+l+[^a-z]+a+[^a-z]+[sz]+)(e?[sz])?|(?:p+[iy]+n+t+o+|p+[^a-z]+[iy]+[^a-z]+n+[^a-z]+t+[^a-z]+o+)(e?[sz])?|(?:p+[iy]+n+t+o+[sz]+|p+[^a-z]+[iy]+[^a-z]+n+[^a-z]+t+[^a-z]+o+[^a-z]+[sz]+)(e?[sz])?|(?:[ck]+h+[iy]+b+a+t+a+|[ck]+[^a-z]+h+[^a-z]+[iy]+[^a-z]+b+[^a-z]+a+[^a-z]+t+[^a-z]+a+)[a-z]*|(?:p+a+[uv]+[sz]+a+o+|p+[^a-z]+a+[^a-z]+[uv]+[^a-z]+[sz]+[^a-z]+a+[^a-z]+o+)(e?[sz])?|(?:p+a+[uv]+[sz]+a+m+|p+[^a-z]+a+[^a-z]+[uv]+[^a-z]+[sz]+[^a-z]+a+[^a-z]+m+)(e?[sz])?|(?:p+a+l+[sz]+a+o+|p+[^a-z]+a+[^a-z]+l+[^a-z]+[sz]+[^a-z]+a+[^a-z]+o+)(e?[sz])?|(?:p+a+l+[sz]+a+m+|p+[^a-z]+a+[^a-z]+l+[^a-z]+[sz]+[^a-z]+a+[^a-z]+m+)(e?[sz])?|(?:p+a+[uv]+[sz]+[uv]+d+|p+[^a-z]+a+[^a-z]+[uv]+[^a-z]+[sz]+[^a-z]+[uv]+[^a-z]+d+)[a-z]*|(?:p+a+[uv]+[sz]+[iy]+n+h+|p+[^a-z]+a+[^a-z]+[uv]+[^a-z]+[sz]+[^a-z]+[iy]+[^a-z]+n+[^a-z]+h+)[a-z]*|(?:b+[iy]+[sz]+[ck]+a+t+e+|b+[^a-z]+[iy]+[^a-z]+[sz]+[^a-z]+[ck]+[^a-z]+a+[^a-z]+t+[^a-z]+e+)[a-z]*|(?:[ck]+h+o+[ck]+h+o+t+|[ck]+[^a-z]+h+[^a-z]+o+[^a-z]+[ck]+[^a-z]+h+[^a-z]+o+[^a-z]+t+)[a-z]*|(?:x+o+[ck]+h+o+t+|x+[^a-z]+o+[^a-z]+[ck]+[^a-z]+h+[^a-z]+o+[^a-z]+t+)[a-z]*|(?:x+a+n+a+|x+[^a-z]+a+[^a-z]+n+[^a-z]+a+)(e?[sz])?|(?:x+a+n+[iy]+n+h+a+|x+[^a-z]+a+[^a-z]+n+[^a-z]+[iy]+[^a-z]+n+[^a-z]+h+[^a-z]+a+)(e?[sz])?|(?:[ck]+l+[iy]+t+o+r+[iy]+[sz]+|[ck]+[^a-z]+l+[^a-z]+[iy]+[^a-z]+t+[^a-z]+o+[^a-z]+r+[^a-z]+[iy]+[^a-z]+[sz]+)(e?[sz])?|(?:[ck]+o+[iy]+t+o+|[ck]+[^a-z]+o+[^a-z]+[iy]+[^a-z]+t+[^a-z]+o+)(e?[sz])?)[^a-z].*')
+        && !t.matches('(?s).*[^a-z]((?:[ck]+o+l+h+o+e+[sz]+|[ck]+[^a-z]+o+[^a-z]+l+[^a-z]+h+[^a-z]+o+[^a-z]+e+[^a-z]+[sz]+)(e?[sz])?|(?:e+[sz]+p+o+r+r+|e+[^a-z]+[sz]+[^a-z]+p+[^a-z]+o+[^a-z]+r+[^a-z]+r+)[a-z]*|(?:[sz]+a+[ck]+a+n+a+g+e+m+|[sz]+[^a-z]+a+[^a-z]+[ck]+[^a-z]+a+[^a-z]+n+[^a-z]+a+[^a-z]+g+[^a-z]+e+[^a-z]+m+)[a-z]*|(?:p+a+n+e+l+e+[iy]+r+o+|p+[^a-z]+a+[^a-z]+n+[^a-z]+e+[^a-z]+l+[^a-z]+e+[^a-z]+[iy]+[^a-z]+r+[^a-z]+o+)[a-z]*|(?:q+[uv]+e+[ck]+a+|q+[^a-z]+[uv]+[^a-z]+e+[^a-z]+[ck]+[^a-z]+a+)(e?[sz])?|(?:[ck]+a+g+a+r+|[ck]+[^a-z]+a+[^a-z]+g+[^a-z]+a+[^a-z]+r+)(e?[sz])?|(?:[ck]+a+g+a+d+|[ck]+[^a-z]+a+[^a-z]+g+[^a-z]+a+[^a-z]+d+)[a-z]*|(?:p+e+[iy]+d+o+|p+[^a-z]+e+[^a-z]+[iy]+[^a-z]+d+[^a-z]+o+)[a-z]*|(?:m+e+r+d+a+|m+[^a-z]+e+[^a-z]+r+[^a-z]+d+[^a-z]+a+)[a-z]*|(?:b+o+[sz]+t+a+|b+[^a-z]+o+[^a-z]+[sz]+[^a-z]+t+[^a-z]+a+)[a-z]*|(?:[ck]+u+|[ck]+[^a-z]+u+)(e?[sz])?|(?:[ck]+[uv]+[sz]+[iy]+n+|[ck]+[^a-z]+[uv]+[^a-z]+[sz]+[^a-z]+[iy]+[^a-z]+n+)[a-z]*|(?:[ck]+[uv]+[sz]+a+o+|[ck]+[^a-z]+[uv]+[^a-z]+[sz]+[^a-z]+a+[^a-z]+o+)[a-z]*|(?:[iy]+d+[iy]+o+t+|[iy]+[^a-z]+d+[^a-z]+[iy]+[^a-z]+o+[^a-z]+t+)[a-z]*|(?:[iy]+m+b+e+[ck]+[iy]+l+|[iy]+[^a-z]+m+[^a-z]+b+[^a-z]+e+[^a-z]+[ck]+[^a-z]+[iy]+[^a-z]+l+)[a-z]*|(?:o+t+a+r+[iy]+|o+[^a-z]+t+[^a-z]+a+[^a-z]+r+[^a-z]+[iy]+)[a-z]*|(?:b+a+b+a+[ck]+|b+[^a-z]+a+[^a-z]+b+[^a-z]+a+[^a-z]+[ck]+)[a-z]*|(?:e+[sz]+t+[uv]+p+[iy]+d+|e+[^a-z]+[sz]+[^a-z]+t+[^a-z]+[uv]+[^a-z]+p+[^a-z]+[iy]+[^a-z]+d+)[a-z]*|(?:[ck]+r+e+t+[iy]+n+|[ck]+[^a-z]+r+[^a-z]+e+[^a-z]+t+[^a-z]+[iy]+[^a-z]+n+)[a-z]*|(?:d+e+[sz]+g+r+a+[ck]+a+d+|d+[^a-z]+e+[^a-z]+[sz]+[^a-z]+g+[^a-z]+r+[^a-z]+a+[^a-z]+[ck]+[^a-z]+a+[^a-z]+d+)[a-z]*)[^a-z].*')
+        && !t.matches('(?s).*[^a-z]((?:b+[uv]+r+r+o+|b+[^a-z]+[uv]+[^a-z]+r+[^a-z]+r+[^a-z]+o+)(e?[sz])?|(?:b+[uv]+r+r+a+|b+[^a-z]+[uv]+[^a-z]+r+[^a-z]+r+[^a-z]+a+)(e?[sz])?|(?:b+e+[sz]+t+a+|b+[^a-z]+e+[^a-z]+[sz]+[^a-z]+t+[^a-z]+a+)(e?[sz])?|(?:d+e+b+[iy]+l+|d+[^a-z]+e+[^a-z]+b+[^a-z]+[iy]+[^a-z]+l+)(e?[sz])?|(?:r+e+t+a+r+d+a+d+|r+[^a-z]+e+[^a-z]+t+[^a-z]+a+[^a-z]+r+[^a-z]+d+[^a-z]+a+[^a-z]+d+)[a-z]*|(?:a+r+r+o+m+b+a+d+|a+[^a-z]+r+[^a-z]+r+[^a-z]+o+[^a-z]+m+[^a-z]+b+[^a-z]+a+[^a-z]+d+)[a-z]*|(?:e+[sz]+[ck]+r+o+t+|e+[^a-z]+[sz]+[^a-z]+[ck]+[^a-z]+r+[^a-z]+o+[^a-z]+t+)[a-z]*|(?:[ck]+o+r+n+o+|[ck]+[^a-z]+o+[^a-z]+r+[^a-z]+n+[^a-z]+o+)[a-z]*|(?:[ck]+h+[iy]+f+r+[uv]+d+|[ck]+[^a-z]+h+[^a-z]+[iy]+[^a-z]+f+[^a-z]+r+[^a-z]+[uv]+[^a-z]+d+)[a-z]*|(?:v+a+g+a+b+[uv]+n+d+|v+[^a-z]+a+[^a-z]+g+[^a-z]+a+[^a-z]+b+[^a-z]+[uv]+[^a-z]+n+[^a-z]+d+)[a-z]*|(?:v+a+d+[iy]+a+|v+[^a-z]+a+[^a-z]+d+[^a-z]+[iy]+[^a-z]+a+)[a-z]*|(?:[sz]+a+f+a+d+|[sz]+[^a-z]+a+[^a-z]+f+[^a-z]+a+[^a-z]+d+)[a-z]*|(?:p+[iy]+r+a+n+h+a+|p+[^a-z]+[iy]+[^a-z]+r+[^a-z]+a+[^a-z]+n+[^a-z]+h+[^a-z]+a+)(e?[sz])?|(?:p+r+o+[sz]+t+[iy]+t+[uv]+t+|p+[^a-z]+r+[^a-z]+o+[^a-z]+[sz]+[^a-z]+t+[^a-z]+[iy]+[^a-z]+t+[^a-z]+[uv]+[^a-z]+t+)[a-z]*|(?:t+r+o+[uv]+x+a+|t+[^a-z]+r+[^a-z]+o+[^a-z]+[uv]+[^a-z]+x+[^a-z]+a+)[a-z]*|(?:j+e+g+[uv]+e+|j+[^a-z]+e+[^a-z]+g+[^a-z]+[uv]+[^a-z]+e+)[a-z]*|(?:f+r+a+[ck]+a+[sz]+[sz]+a+d+|f+[^a-z]+r+[^a-z]+a+[^a-z]+[ck]+[^a-z]+a+[^a-z]+[sz]+[^a-z]+[sz]+[^a-z]+a+[^a-z]+d+)[a-z]*|(?:[iy]+m+p+r+e+[sz]+t+a+v+e+|[iy]+[^a-z]+m+[^a-z]+p+[^a-z]+r+[^a-z]+e+[^a-z]+[sz]+[^a-z]+t+[^a-z]+a+[^a-z]+v+[^a-z]+e+)[a-z]*|(?:[iy]+n+[uv]+t+[iy]+l+|[iy]+[^a-z]+n+[^a-z]+[uv]+[^a-z]+t+[^a-z]+[iy]+[^a-z]+l+)(e?[sz])?|(?:[iy]+n+[uv]+t+e+[iy]+[sz]+|[iy]+[^a-z]+n+[^a-z]+[uv]+[^a-z]+t+[^a-z]+e+[^a-z]+[iy]+[^a-z]+[sz]+)(e?[sz])?)[^a-z].*')
+        && !t.matches('(?s).*[^a-z]((?:f+e+[iy]+o+|f+[^a-z]+e+[^a-z]+[iy]+[^a-z]+o+)[a-z]*|(?:f+e+[iy]+a+|f+[^a-z]+e+[^a-z]+[iy]+[^a-z]+a+)[a-z]*|(?:f+e+[iy]+o+[sz]+o+|f+[^a-z]+e+[^a-z]+[iy]+[^a-z]+o+[^a-z]+[sz]+[^a-z]+o+)[a-z]*|(?:h+o+r+r+o+r+o+[sz]+|h+[^a-z]+o+[^a-z]+r+[^a-z]+r+[^a-z]+o+[^a-z]+r+[^a-z]+o+[^a-z]+[sz]+)[a-z]*|(?:h+o+r+r+[iy]+v+e+l+|h+[^a-z]+o+[^a-z]+r+[^a-z]+r+[^a-z]+[iy]+[^a-z]+v+[^a-z]+e+[^a-z]+l+)(e?[sz])?|(?:h+o+r+r+[iy]+v+e+[iy]+[sz]+|h+[^a-z]+o+[^a-z]+r+[^a-z]+r+[^a-z]+[iy]+[^a-z]+v+[^a-z]+e+[^a-z]+[iy]+[^a-z]+[sz]+)(e?[sz])?|(?:h+o+r+r+e+n+d+|h+[^a-z]+o+[^a-z]+r+[^a-z]+r+[^a-z]+e+[^a-z]+n+[^a-z]+d+)[a-z]*|(?:r+[iy]+d+[iy]+[ck]+[uv]+l+|r+[^a-z]+[iy]+[^a-z]+d+[^a-z]+[iy]+[^a-z]+[ck]+[^a-z]+[uv]+[^a-z]+l+)[a-z]*|(?:n+o+j+e+n+t+|n+[^a-z]+o+[^a-z]+j+[^a-z]+e+[^a-z]+n+[^a-z]+t+)[a-z]*|(?:a+[sz]+q+[uv]+e+r+o+[sz]+|a+[^a-z]+[sz]+[^a-z]+q+[^a-z]+[uv]+[^a-z]+e+[^a-z]+r+[^a-z]+o+[^a-z]+[sz]+)[a-z]*|(?:r+e+p+[uv]+g+n+a+n+t+|r+[^a-z]+e+[^a-z]+p+[^a-z]+[uv]+[^a-z]+g+[^a-z]+n+[^a-z]+a+[^a-z]+n+[^a-z]+t+)[a-z]*|(?:p+e+[sz]+[sz]+[iy]+m+|p+[^a-z]+e+[^a-z]+[sz]+[^a-z]+[sz]+[^a-z]+[iy]+[^a-z]+m+)[a-z]*|(?:p+o+r+[ck]+a+r+[iy]+a+|p+[^a-z]+o+[^a-z]+r+[^a-z]+[ck]+[^a-z]+a+[^a-z]+r+[^a-z]+[iy]+[^a-z]+a+)[a-z]*|(?:l+[iy]+x+o+|l+[^a-z]+[iy]+[^a-z]+x+[^a-z]+o+)(e?[sz])?|(?:l+[iy]+x+o+[sz]+|l+[^a-z]+[iy]+[^a-z]+x+[^a-z]+o+[^a-z]+[sz]+)(e?[sz])?|(?:[ck]+h+a+t+o+|[ck]+[^a-z]+h+[^a-z]+a+[^a-z]+t+[^a-z]+o+)(e?[sz])?|(?:[ck]+h+a+t+a+|[ck]+[^a-z]+h+[^a-z]+a+[^a-z]+t+[^a-z]+a+)(e?[sz])?|(?:[ck]+h+a+t+o+[sz]+|[ck]+[^a-z]+h+[^a-z]+a+[^a-z]+t+[^a-z]+o+[^a-z]+[sz]+)(e?[sz])?|(?:[ck]+h+a+t+a+[sz]+|[ck]+[^a-z]+h+[^a-z]+a+[^a-z]+t+[^a-z]+a+[^a-z]+[sz]+)(e?[sz])?|(?:[ck]+h+a+t+[iy]+[ck]+e+|[ck]+[^a-z]+h+[^a-z]+a+[^a-z]+t+[^a-z]+[iy]+[^a-z]+[ck]+[^a-z]+e+)[a-z]*)[^a-z].*')
+        && !t.matches('(?s).*[^a-z]((?:t+o+[sz]+[ck]+o+|t+[^a-z]+o+[^a-z]+[sz]+[^a-z]+[ck]+[^a-z]+o+)(e?[sz])?|(?:t+o+[sz]+[ck]+a+|t+[^a-z]+o+[^a-z]+[sz]+[^a-z]+[ck]+[^a-z]+a+)(e?[sz])?|(?:t+o+[sz]+[ck]+o+[sz]+|t+[^a-z]+o+[^a-z]+[sz]+[^a-z]+[ck]+[^a-z]+o+[^a-z]+[sz]+)(e?[sz])?|(?:t+o+[sz]+[ck]+a+[sz]+|t+[^a-z]+o+[^a-z]+[sz]+[^a-z]+[ck]+[^a-z]+a+[^a-z]+[sz]+)(e?[sz])?|(?:m+e+d+o+n+h+|m+[^a-z]+e+[^a-z]+d+[^a-z]+o+[^a-z]+n+[^a-z]+h+)[a-z]*|(?:m+o+[ck]+r+e+[iy]+a+|m+[^a-z]+o+[^a-z]+[ck]+[^a-z]+r+[^a-z]+e+[^a-z]+[iy]+[^a-z]+a+)[a-z]*|(?:b+a+r+a+n+g+a+|b+[^a-z]+a+[^a-z]+r+[^a-z]+a+[^a-z]+n+[^a-z]+g+[^a-z]+a+)[a-z]*|(?:j+a+b+[uv]+r+[uv]+|j+[^a-z]+a+[^a-z]+b+[^a-z]+[uv]+[^a-z]+r+[^a-z]+[uv]+)[a-z]*|(?:t+r+[uv]+b+[uv]+f+[uv]+|t+[^a-z]+r+[^a-z]+[uv]+[^a-z]+b+[^a-z]+[uv]+[^a-z]+f+[^a-z]+[uv]+)[a-z]*|(?:r+[uv]+[iy]+m+|r+[^a-z]+[uv]+[^a-z]+[iy]+[^a-z]+m+)(e?[sz])?|(?:r+[uv]+[iy]+n+[sz]+|r+[^a-z]+[uv]+[^a-z]+[iy]+[^a-z]+n+[^a-z]+[sz]+)(e?[sz])?|(?:o+d+[iy]+e+[iy]+|o+[^a-z]+d+[^a-z]+[iy]+[^a-z]+e+[^a-z]+[iy]+)(e?[sz])?|(?:o+d+e+[iy]+o+|o+[^a-z]+d+[^a-z]+e+[^a-z]+[iy]+[^a-z]+o+)(e?[sz])?|(?:d+e+t+e+[sz]+t+e+[iy]+|d+[^a-z]+e+[^a-z]+t+[^a-z]+e+[^a-z]+[sz]+[^a-z]+t+[^a-z]+e+[^a-z]+[iy]+)(e?[sz])?|(?:d+e+t+e+[sz]+t+o+|d+[^a-z]+e+[^a-z]+t+[^a-z]+e+[^a-z]+[sz]+[^a-z]+t+[^a-z]+o+)(e?[sz])?|(?:g+o+r+d+o+|g+[^a-z]+o+[^a-z]+r+[^a-z]+d+[^a-z]+o+)(e?[sz])?|(?:g+o+r+d+a+|g+[^a-z]+o+[^a-z]+r+[^a-z]+d+[^a-z]+a+)(e?[sz])?|(?:g+o+r+d+a+o+|g+[^a-z]+o+[^a-z]+r+[^a-z]+d+[^a-z]+a+[^a-z]+o+)(e?[sz])?|(?:g+o+r+d+o+n+a+|g+[^a-z]+o+[^a-z]+r+[^a-z]+d+[^a-z]+o+[^a-z]+n+[^a-z]+a+)(e?[sz])?|(?:b+a+l+e+[iy]+a+|b+[^a-z]+a+[^a-z]+l+[^a-z]+e+[^a-z]+[iy]+[^a-z]+a+)(e?[sz])?)[^a-z].*')
+        && !t.matches('(?s).*[^a-z]((?:f+d+p+|f+[^a-z]+d+[^a-z]+p+)(e?[sz])?|(?:p+q+p+|p+[^a-z]+q+[^a-z]+p+)(e?[sz])?|(?:v+[sz]+f+|v+[^a-z]+[sz]+[^a-z]+f+)(e?[sz])?|(?:v+t+n+[ck]+|v+[^a-z]+t+[^a-z]+n+[^a-z]+[ck]+)(e?[sz])?|(?:t+n+[ck]+|t+[^a-z]+n+[^a-z]+[ck]+)(e?[sz])?|(?:v+t+m+n+[ck]+|v+[^a-z]+t+[^a-z]+m+[^a-z]+n+[^a-z]+[ck]+)(e?[sz])?|(?:t+m+n+[ck]+|t+[^a-z]+m+[^a-z]+n+[^a-z]+[ck]+)(e?[sz])?|(?:[ck]+r+l+|[ck]+[^a-z]+r+[^a-z]+l+)(e?[sz])?|(?:p+n+[ck]+|p+[^a-z]+n+[^a-z]+[ck]+)(e?[sz])?|(?:[ck]+[ck]+t+|[ck]+[^a-z]+[ck]+[^a-z]+t+)(e?[sz])?|(?:b+[ck]+t+|b+[^a-z]+[ck]+[^a-z]+t+)(e?[sz])?|(?:p+p+[ck]+|p+[^a-z]+p+[^a-z]+[ck]+)(e?[sz])?|(?:v+[iy]+a+d+o+|v+[^a-z]+[iy]+[^a-z]+a+[^a-z]+d+[^a-z]+o+)(e?[sz])?|(?:v+[iy]+a+d+a+|v+[^a-z]+[iy]+[^a-z]+a+[^a-z]+d+[^a-z]+a+)(e?[sz])?|(?:v+[iy]+a+d+[iy]+n+h+|v+[^a-z]+[iy]+[^a-z]+a+[^a-z]+d+[^a-z]+[iy]+[^a-z]+n+[^a-z]+h+)[a-z]*|(?:v+e+a+d+[iy]+n+h+|v+[^a-z]+e+[^a-z]+a+[^a-z]+d+[^a-z]+[iy]+[^a-z]+n+[^a-z]+h+)[a-z]*|(?:b+[iy]+[ck]+h+a+|b+[^a-z]+[iy]+[^a-z]+[ck]+[^a-z]+h+[^a-z]+a+)(e?[sz])?|(?:b+[iy]+[ck]+h+o+n+a+|b+[^a-z]+[iy]+[^a-z]+[ck]+[^a-z]+h+[^a-z]+o+[^a-z]+n+[^a-z]+a+)(e?[sz])?|(?:[sz]+a+p+a+t+a+o+|[sz]+[^a-z]+a+[^a-z]+p+[^a-z]+a+[^a-z]+t+[^a-z]+a+[^a-z]+o+)(e?[sz])?|(?:[sz]+a+p+a+t+o+n+a+|[sz]+[^a-z]+a+[^a-z]+p+[^a-z]+a+[^a-z]+t+[^a-z]+o+[^a-z]+n+[^a-z]+a+)(e?[sz])?)[^a-z].*')
+        && !t.matches('(?s).*[^a-z]((?:b+o+[iy]+o+l+|b+[^a-z]+o+[^a-z]+[iy]+[^a-z]+o+[^a-z]+l+)[a-z]*|(?:b+a+[iy]+t+o+l+|b+[^a-z]+a+[^a-z]+[iy]+[^a-z]+t+[^a-z]+o+[^a-z]+l+)[a-z]*|(?:t+r+a+v+e+[ck]+|t+[^a-z]+r+[^a-z]+a+[^a-z]+v+[^a-z]+e+[^a-z]+[ck]+)[a-z]*|(?:m+a+[ck]+a+[ck]+o+|m+[^a-z]+a+[^a-z]+[ck]+[^a-z]+a+[^a-z]+[ck]+[^a-z]+o+)(e?[sz])?|(?:m+a+[ck]+a+[ck]+a+|m+[^a-z]+a+[^a-z]+[ck]+[^a-z]+a+[^a-z]+[ck]+[^a-z]+a+)(e?[sz])?|(?:[ck]+r+[iy]+o+[uv]+l+|[ck]+[^a-z]+r+[^a-z]+[iy]+[^a-z]+o+[^a-z]+[uv]+[^a-z]+l+)[a-z]*|(?:a+l+e+[iy]+j+a+d+|a+[^a-z]+l+[^a-z]+e+[^a-z]+[iy]+[^a-z]+j+[^a-z]+a+[^a-z]+d+)[a-z]*|(?:m+o+n+g+o+l+o+[iy]+d+|m+[^a-z]+o+[^a-z]+n+[^a-z]+g+[^a-z]+o+[^a-z]+l+[^a-z]+o+[^a-z]+[iy]+[^a-z]+d+)[a-z]*|(?:n+a+[sz]+[iy]+|n+[^a-z]+a+[^a-z]+[sz]+[^a-z]+[iy]+)[a-z]*|(?:h+[iy]+t+l+e+r+|h+[^a-z]+[iy]+[^a-z]+t+[^a-z]+l+[^a-z]+e+[^a-z]+r+)(e?[sz])?|(?:f+[uv]+[ck]+[ck]+|f+[^a-z]+[uv]+[^a-z]+[ck]+[^a-z]+[ck]+)[a-z]*|(?:[sz]+h+[iy]+t+|[sz]+[^a-z]+h+[^a-z]+[iy]+[^a-z]+t+)[a-z]*|(?:b+[iy]+t+[ck]+h+|b+[^a-z]+[iy]+[^a-z]+t+[^a-z]+[ck]+[^a-z]+h+)[a-z]*|(?:d+[iy]+[ck]+[ck]+|d+[^a-z]+[iy]+[^a-z]+[ck]+[^a-z]+[ck]+)(e?[sz])?|(?:p+[uv]+[sz]+[sz]+[iy]+|p+[^a-z]+[uv]+[^a-z]+[sz]+[^a-z]+[sz]+[^a-z]+[iy]+)(e?[sz])?|(?:n+[iy]+g+g+|n+[^a-z]+[iy]+[^a-z]+g+[^a-z]+g+)[a-z]*|(?:a+[sz]+[sz]+h+o+l+e+|a+[^a-z]+[sz]+[^a-z]+[sz]+[^a-z]+h+[^a-z]+o+[^a-z]+l+[^a-z]+e+)(e?[sz])?|(?:w+h+o+r+e+|w+[^a-z]+h+[^a-z]+o+[^a-z]+r+[^a-z]+e+)(e?[sz])?|(?:[sz]+l+[uv]+t+|[sz]+[^a-z]+l+[^a-z]+[uv]+[^a-z]+t+)(e?[sz])?|(?:[sz]+e+x+|[sz]+[^a-z]+e+[^a-z]+x+)(e?[sz])?)[^a-z].*')
+        && !junto.matches('(?s).*(f+[iy]+l+h+o+d+a+p+[uv]+t+|f+[iy]+l+h+a+d+a+p+[uv]+t+|[ck]+a+r+a+l+h+|b+[uv]+[ck]+e+t+a+|x+o+x+o+t+a+|p+[iy]+r+o+[ck]+a+|p+[uv]+n+h+e+t+a+|[sz]+[iy]+r+[iy]+r+[iy]+[ck]+a+|p+o+r+n+o+g+r+a+f+|x+v+[iy]+d+e+o+|m+a+[sz]+t+[uv]+r+b+|v+a+g+[iy]+n+a+|m+[iy]+n+h+a+p+o+m+b+a+|[sz]+[uv]+a+p+o+m+b+a+|m+[iy]+n+h+a+r+o+l+a+|m+[iy]+n+h+a+p+[iy]+[ck]+a+|x+o+[ck]+h+o+t+a+|m+e+r+d+a+|[ck]+[uv]+[sz]+a+o+|a+r+r+o+m+b+a+d+|e+[sz]+[ck]+r+o+t+|n+a+o+g+o+[sz]+t+e+[iy]+|n+a+o+g+o+[sz]+t+o+|f+[uv]+[ck]+[ck]+|n+[iy]+g+g+|a+q+[uv]+[iy]+n+o+r+e+g+o+|[sz]+[iy]+n+t+o+l+e+[iy]+t+e+|[ck]+[iy]+n+t+o+l+e+[iy]+t+e+|p+a+[uv]+l+a+t+e+j+|[ck]+[uv]+[ck]+a+b+e+l+[uv]+d+|p+a+[uv]+n+o+[ck]+[uv]+|p+a+[uv]+l+a+n+o+[ck]+[uv]+|p+[iy]+t+b+[iy]+[ck]+h+a+).*');
+    }
+
+    // nomes passam também pela lista mais rígida
+    function nomeLimpo(s) {
+      let t = ' ' + normal(s) + ' ';
+      let junto = normal(s).replace('[^a-z]', '');
+      return semPalavrao(s)
+        && !t.matches('(?s).*[^a-z]((?:p+a+u+|p+[^a-z]+a+[^a-z]+u+)(e?[sz])?|(?:p+a+[uv]+[sz]+|p+[^a-z]+a+[^a-z]+[uv]+[^a-z]+[sz]+)(e?[sz])?|(?:b+[iy]+l+a+[uv]+|b+[^a-z]+[iy]+[^a-z]+l+[^a-z]+a+[^a-z]+[uv]+)(e?[sz])?|(?:p+[iy]+r+[uv]+|p+[^a-z]+[iy]+[^a-z]+r+[^a-z]+[uv]+)(e?[sz])?|(?:j+e+b+a+|j+[^a-z]+e+[^a-z]+b+[^a-z]+a+)(e?[sz])?|(?:[ck]+o+n+a+|[ck]+[^a-z]+o+[^a-z]+n+[^a-z]+a+)(e?[sz])?|(?:b+[iy]+m+b+a+|b+[^a-z]+[iy]+[^a-z]+m+[^a-z]+b+[^a-z]+a+)(e?[sz])?|(?:t+r+o+l+h+a+|t+[^a-z]+r+[^a-z]+o+[^a-z]+l+[^a-z]+h+[^a-z]+a+)(e?[sz])?|(?:a+n+a+l+|a+[^a-z]+n+[^a-z]+a+[^a-z]+l+)(e?[sz])?|(?:[ck]+h+[uv]+p+a+d+|[ck]+[^a-z]+h+[^a-z]+[uv]+[^a-z]+p+[^a-z]+a+[^a-z]+d+)[a-z]*|(?:b+o+q+[uv]+e+t+|b+[^a-z]+o+[^a-z]+q+[^a-z]+[uv]+[^a-z]+e+[^a-z]+t+)[a-z]*|(?:b+[uv]+t+t+m+a+n+|b+[^a-z]+[uv]+[^a-z]+t+[^a-z]+t+[^a-z]+m+[^a-z]+a+[^a-z]+n+)(e?[sz])?|(?:v+o+[iy]+e+[uv]+r+|v+[^a-z]+o+[^a-z]+[iy]+[^a-z]+e+[^a-z]+[uv]+[^a-z]+r+)[a-z]*)[^a-z].*')
+        && !junto.matches('(?s).*(p+a+[uv]+d+[uv]+r+o+|r+o+l+a+g+r+o+[sz]+[sz]+a+|j+a+[ck]+[iy]+n+t+o+p+[iy]+n+t+o+).*');
+    }
+
+    function semLink(s) {
+      return !(normal(s) + ' ').matches('(?s).*(https?:|www[.]|[.](com|net|org|io|xyz|ly|br)[^a-z]).*');
+    }
+
+    function logado() { return request.auth != null; }
+    // moderador: entrou com email e senha e tem o documento moderadores/{uid}
+    function moderador() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && exists(/databases/$(database)/documents/moderadores/$(request.auth.uid));
+    }
+    // parede e inscrições ficam abertas até o moderador fechar
+    function aberto(campo) {
+      return !exists(/databases/$(database)/documents/config/site)
+        || get(/databases/$(database)/documents/config/site).data.get(campo, true) != false;
+    }
+
+    match /depoimentos/{id} {
+      allow read: if resource.data.visivel == true || moderador();
+
+      // criar: sempre junto com limites/{uid}, no mesmo envio
+      allow create: if logado()
+        && aberto('paredeAberta')
+        && request.resource.data.keys().hasOnly(['texto', 'nome', 'turma', 'uid', 'criado', 'denuncias', 'visivel'])
+        && request.resource.data.keys().hasAll(['texto', 'nome', 'turma', 'uid', 'criado', 'denuncias', 'visivel'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.criado == request.time
+        && request.resource.data.denuncias == 0
+        && request.resource.data.visivel == true
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() >= 3
+        && request.resource.data.texto.size() <= 220
+        && semPalavrao(request.resource.data.texto)
+        && semLink(request.resource.data.texto)
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() >= 2
+        && request.resource.data.nome.size() <= 30
+        && request.resource.data.nome.matches("[A-Za-zÀ-ÖØ-öø-ÿ' ]*")
+        && nomeLimpo(request.resource.data.nome)
+        && request.resource.data.turma in ['Informática', 'Administração', 'Enfermagem (técnico)', 'Finanças', 'Design Gráfico', 'Direito', 'Psicologia', 'Enfermagem (superior)', 'Fisioterapia']
+        // o id começa com a hora invertida (bilhetes novos primeiro); aceita até 1 hora de diferença no relógio
+        && id.matches('[0-9]{13}_[a-z0-9]{6}')
+        && math.abs((9999999999999 - int(id.split('_')[0])) - request.time.toMillis()) < 3600000
+        && getAfter(/databases/$(database)/documents/limites/$(request.auth.uid)).data.ultimo == request.time;
+
+      // denunciar: soma 1 e esconde ao chegar em 3; uma denúncia por aparelho
+      allow update: if (logado()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['denuncias', 'visivel'])
+        && request.resource.data.denuncias == resource.data.denuncias + 1
+        && request.resource.data.visivel == (request.resource.data.denuncias < 3)
+        && !exists(/databases/$(database)/documents/depoimentos/$(id)/denuncias/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/depoimentos/$(id)/denuncias/$(request.auth.uid)))
+        // o moderador pode esconder ou mostrar de novo
+        || (moderador() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visivel', 'denuncias']));
+
+      allow delete: if moderador();
+
+      match /denuncias/{quem} {
+        allow create: if logado()
+          && quem == request.auth.uid
+          && request.resource.data.keys().hasOnly(['criado'])
+          && request.resource.data.criado == request.time
+          && getAfter(/databases/$(database)/documents/depoimentos/$(id)).data.denuncias == get(/databases/$(database)/documents/depoimentos/$(id)).data.denuncias + 1;
+        allow read, update: if false;
+        allow delete: if moderador();
+      }
+    }
+
+    match /limites/{quem} {
+      allow create, update: if logado()
+        && quem == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ultimo'])
+        && request.resource.data.ultimo == request.time
+        && (resource == null || request.time > resource.data.ultimo + duration.value(30, 's'));
+      allow read, delete: if false;
+    }
+
+    // inscrição no sorteio: uma por aparelho; o telefone só o moderador e o próprio aparelho leem
+    match /participantes/{quem} {
+      allow read: if moderador() || (logado() && quem == request.auth.uid);
+      allow create, update: if logado()
+        && quem == request.auth.uid
+        && aberto('inscricoesAbertas')
+        && request.resource.data.keys().hasOnly(['nome', 'turma', 'telefone', 'consentimento', 'uid', 'criado'])
+        && request.resource.data.keys().hasAll(['nome', 'turma', 'telefone', 'consentimento', 'uid', 'criado'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.criado == request.time
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() >= 5
+        && request.resource.data.nome.size() <= 60
+        && request.resource.data.nome.matches("[A-Za-zÀ-ÖØ-öø-ÿ']+( [A-Za-zÀ-ÖØ-öø-ÿ']+)+")
+        && nomeLimpo(request.resource.data.nome)
+        && request.resource.data.turma in ['Informática', 'Administração', 'Enfermagem (técnico)', 'Finanças', 'Design Gráfico', 'Direito', 'Psicologia', 'Enfermagem (superior)', 'Fisioterapia']
+        && request.resource.data.telefone is string
+        && request.resource.data.telefone.matches('[0-9]{10,11}')
+        && request.resource.data.consentimento == true;
+      allow delete: if moderador() || (logado() && quem == request.auth.uid);
+    }
+
+    // resultado do sorteio: todos veem; só o moderador sorteia ou apaga
+    match /sorteados/{id} {
+      allow read: if true;
+      allow create: if moderador()
+        && request.resource.data.keys().hasOnly(['nome', 'turma', 'ordem', 'participante', 'criado'])
+        && request.resource.data.criado == request.time
+        && request.resource.data.ordem is int;
+      allow delete: if moderador();
+      allow update: if false;
+    }
+
+    match /config/site {
+      allow read: if true;
+      allow write: if moderador()
+        && request.resource.data.keys().hasOnly(['paredeAberta', 'inscricoesAbertas', 'montagemVisivel', 'perguntasVisiveis', 'dia', 'siteLiberado', 'botaoRecarregar', 'previaEstandes', 'previaPassaporte', 'minigames'])
+        && request.resource.data.get('siteLiberado', true) is bool
+        && request.resource.data.get('botaoRecarregar', false) is bool
+        && request.resource.data.get('previaEstandes', false) is bool
+        && request.resource.data.get('previaPassaporte', false) is bool
+        && request.resource.data.get('minigames', {}) is map
+        && request.resource.data.get('minigames', {}).keys().hasOnly(['binario', 'algoritmo', 'bancada', 'rede', 'tradutor', 'phishing', 'item'])
+        && request.resource.data.get('minigames', {}).get('binario', true) is bool
+        && request.resource.data.get('minigames', {}).get('algoritmo', true) is bool
+        && request.resource.data.get('minigames', {}).get('bancada', true) is bool
+        && request.resource.data.get('minigames', {}).get('rede', true) is bool
+        && request.resource.data.get('minigames', {}).get('tradutor', true) is bool
+        && request.resource.data.get('minigames', {}).get('phishing', true) is bool
+        && request.resource.data.get('minigames', {}).get('item', true) is bool
+        && request.resource.data.paredeAberta is bool
+        && request.resource.data.inscricoesAbertas is bool
+        && request.resource.data.get('montagemVisivel', true) is bool
+        && request.resource.data.get('perguntasVisiveis', true) is bool
+        && request.resource.data.get('dia', 26) is int
+        && request.resource.data.get('dia', 26) >= 0
+        && request.resource.data.get('dia', 26) <= 31;
+    }
+
+    // o que o telão do sorteio mostra: só dados públicos (primeiro nome, inicial e curso)
+    match /telao/sorteio {
+      allow read: if true;
+      allow write: if moderador()
+        && request.resource.data.keys().hasOnly(['estado', 'nome', 'turma', 'ordem', 'quando'])
+        && request.resource.data.estado in ['aguardando', 'girando', 'revelado'];
+    }
+
+    match /admin/sessao {
+      allow read, write: if moderador();
+    }
+
+    // cada um lê só o próprio documento; ninguém grava pelo site
+    match /moderadores/{quem} {
+      allow read: if logado() && request.auth.uid == quem;
+      allow write: if false;
+    }
+  }
+}
