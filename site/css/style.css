@@ -121,10 +121,7 @@ label { font-weight: 600; display: block; margin-bottom: 6px; }
 .compart-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
 .compart-msg { min-height: 1.4em; font-weight: 600; color: var(--azul) !important; }
 /* tela Em breve: compartilhar embaixo do aviso */
-.eb-compartilhar { margin: 18px 0 0; display: flex; justify-content: center; }
-.eb-compartilhar .botao { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, .5); gap: 10px; }
-.eb-compartilhar .botao:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
-.eb-compartilhar svg { width: 18px; height: 18px; }
+/* (o compartilhar da tela Em breve fica dentro do cartão do QR Code: veja .eb-qr) */
 /* apresentação no celular: aviso para virar e telão do tamanho da tela deitada */
 .eb-vire { display: none; }
 @media (orientation: portrait) and (max-width: 700px) {
@@ -359,9 +356,18 @@ html.em-breve-ativo body > *:not(#em-breve) { visibility: hidden; }
 .eb-qr { position: absolute; right: clamp(16px, 2vw, 32px); bottom: clamp(16px, 2.4vh, 32px); z-index: 2; display: grid; grid-template-columns: 96px auto; gap: 12px; align-items: center;
   padding: 10px 14px 10px 10px; background: rgba(5, 6, 8, .82); border: 1px solid #22345e; border-radius: 4px; }
 .eb-qr img { width: 96px; height: 96px; display: block; border-radius: 2px; }
-.eb-qr span { display: grid; gap: 2px; font: 500 13px var(--texto); color: #aab3c5; }
-.eb-qr b { font: 700 15px var(--titulo); color: #fff; }
-@media (max-width: 1099px), (max-height: 699px) { .eb-qr { display: none; } }
+.eb-qr-txt { display: grid; gap: 10px; justify-items: start; }
+.eb-qr-site { font: 600 13px var(--mono); color: #aab3c5; }
+.eb-qr-comp { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 4px; background: transparent; color: #fff; font: 700 14px var(--texto); cursor: pointer; }
+.eb-qr-comp:hover, .eb-qr-comp:focus-visible { border-color: #fff; background: rgba(255, 255, 255, .08); }
+.eb-qr-comp svg { width: 16px; height: 16px; flex: none; }
+/* telas menores: sem o QR Code (a pessoa já está no site), só o botão de compartilhar no canto */
+@media (max-width: 1099px), (max-height: 699px) {
+  .eb-qr { grid-template-columns: auto; padding: 0; background: none; border: 0; }
+  .eb-qr img, .eb-qr-site { display: none; }
+  .eb-qr-comp { background: rgba(5, 6, 8, .85); min-height: 44px; }
+}
+@media (max-width: 520px) { .eb-qr-comp span { display: none; } .eb-qr-comp { padding: 0 13px; } .eb-qr-comp svg { width: 20px; height: 20px; } }
 .eb-j-sub { color: #c9d3e8; margin: 0 0 18px; max-width: 60ch; }
 .eb-j-mapa { position: relative; max-width: 720px; margin: 0 auto; }
 .eb-j-mapa svg { width: 100%; height: auto; display: block; }
@@ -385,7 +391,7 @@ html.em-breve-ativo body > *:not(#em-breve) { visibility: hidden; }
 .eb-pp-texto > p.eb-j-selo { color: var(--azul); margin-bottom: 8px; }
 .eb-pp-demo { position: relative; padding: 16px; border-radius: 4px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); }
 .eb-pp-carimbos { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
-.eb-pp-carimbos span { aspect-ratio: 1; border-radius: 50%; border: 2px dashed #6d86c4; display: grid; place-items: center; font: 800 clamp(13px, 1.6vw, 18px) var(--titulo); transition: transform .25s, background .25s; }
+.eb-pp-carimbos span { aspect-ratio: 1; border-radius: 4px; border: 2px dashed #6d86c4; display: grid; place-items: center; font: 800 clamp(13px, 1.6vw, 18px) var(--titulo); transition: transform .25s, background .25s; }
 .eb-pp-carimbos span.feito { background: var(--azul-vivo); border: 2px solid #fff; transform: rotate(-8deg) scale(1.06); }
 .eb-pp-linha { display: flex; gap: 8px; margin-top: 14px; }
 .eb-pp-nome { flex: 1; min-height: 42px; display: flex; align-items: center; padding: 0 12px; border-radius: 4px; background: #0f141d; border: 1px solid #3a4c7d; color: #fff; }

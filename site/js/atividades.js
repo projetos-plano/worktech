@@ -75,7 +75,7 @@
       g.fillText(ch === " " ? "·" : ch, x, y);
       x += vao;
       g.font = "700 " + fonte + "px 'JetBrains Mono', Consolas, monospace";
-      for (const d of cod) { g.fillStyle = d === "1" ? "#5b8cff" : "#5a6272"; g.fillText(d, x, y); x += larg; }
+      for (const d of cod) { g.fillStyle = d === "1" ? "#5b8cff" : "#ffffff"; /* 1 azul, 0 branco: os dois bem visíveis no preto */ g.fillText(d, x, y); x += larg; }
     });
     // rodapé
     g.textAlign = "center";
@@ -359,7 +359,11 @@
      3. BANCADA DE PRÁTICAS (abas)
      ========================================================= */
   const abas = $$('#bancada .abas [role="tab"]');
+  let bancadaEmDemo = false;
+  // nada vem aberto: a pessoa escolhe primeiro o que quer testar
   function abrirAba(aba) {
+    if (bancadaEmDemo) return;
+    $("#bancada").classList.add("bancada-escolhida");
     abas.forEach((a) => {
       const sel = a === aba;
       a.setAttribute("aria-selected", sel ? "true" : "false");
@@ -409,8 +413,7 @@
   const PESSOAS = [
     [1, "Ana Clara", 15, "Montes Claros"], [2, "Bruno", 17, "Bocaiúva"], [3, "Carla", 16, "Janaúba"],
     [4, "Daniel", 18, "Montes Claros"], [5, "Eduarda", 14, "Pirapora"], [6, "Felipe", 16, "Bocaiúva"],
-    [7, "Gabriela", 19, "Montes Claros"], [8, "Henrique", 15, "Janaúba"], [9, "Isabela", 17, "Pirapora"],
-    [10, "João Pedro", 16, "Montes Claros"], [11, "Larissa", 18, "Bocaiúva"], [12, "Mateus", 14, "Janaúba"]
+    [7, "Gabriela", 19, "Montes Claros"], [8, "Henrique", 15, "Janaúba"], [9, "Isabela", 17, "Pirapora"]
   ];
   /* Motor de SQL de brinquedo: SELECT [TOP n] colunas FROM alunos [WHERE ...] [ORDER BY coluna [ASC|DESC]].
      As mensagens imitam as do gerenciador de banco de dados usado no laboratório. */
@@ -616,6 +619,77 @@
   });
   mostrarPrograma();
 
+
+  /* ---- Demonstrações da bancada: o site mostra, devagar e com destaque, depois a pessoa repete ---- */
+  const tocarB = async (el, ms) => { el.classList.add("demo-toque"); await espera(calma ? 0 : ms || 1200); el.classList.remove("demo-toque"); await espera(calma ? 0 : 250); };
+  async function digitarB(el, texto) {
+    el.classList.add("demo-toque"); await espera(calma ? 0 : 600);
+    el.value = ""; el.dispatchEvent(new Event("input", { bubbles: true }));
+    for (const ch of texto) { el.value += ch; el.dispatchEvent(new Event("input", { bubbles: true })); await espera(calma ? 0 : 85); }
+    await espera(calma ? 0 : 600); el.classList.remove("demo-toque"); await espera(calma ? 0 : 250);
+  }
+  async function digitarSql(texto) { // escreve no fim do editor, letra por letra
+    for (const ch of texto) { editor.value += ch; pintarEditor(); await espera(calma ? 0 : 70); }
+  }
+  const DEMOS_B = {
+    c: { fim: "Agora é a sua vez: mude a frase e a quantidade e aperte Compilar e executar.",
+      rodar: async () => {
+        await digitarB($("#c-vezes"), "2");
+        await digitarB($("#c-frase"), "Olá, visitante!");
+        await tocarB($("#c-rodar")); $("#c-rodar").click(); await espera(calma ? 0 : 1600);
+        await tocarB($("#c-saida"), 1800);
+      } },
+    java: { fim: "Agora é a sua vez: escreva os seus textos, execute e clique no botão da janela.",
+      rodar: async () => {
+        await digitarB($("#j-titulo"), "Janela do WorkTech");
+        await digitarB($("#j-botao"), "Aperte aqui");
+        await tocarB($("#j-rodar")); $("#j-rodar").click(); await espera(calma ? 0 : 1000);
+        for (let k = 0; k < 2; k++) { const b = $("#j-btn"); if (!b) break; await tocarB(b, 900); b.click(); await espera(calma ? 0 : 700); }
+        const conta = $("#j-conta"); if (conta) await tocarB(conta, 1600);
+      } },
+    sql: { fim: "Agora é a sua vez: faça a missão que aparece em cima do editor e aperte Executar.",
+      rodar: async () => {
+        await tocarB($("#sql-nova")); editor.value = ""; pintarEditor();
+        await digitarSql("SELECT ");
+        const nome = $('#ssms .colunas [data-col="nome"]'), cidade = $('#ssms .colunas [data-col="cidade"]');
+        const colNome = nome && nome.offsetParent ? nome : $('.ssms-cols-cel [data-col="nome"]'), colCidade = cidade && cidade.offsetParent ? cidade : $('.ssms-cols-cel [data-col="cidade"]');
+        await tocarB(colNome); editor.value += "nome"; pintarEditor(); await espera(calma ? 0 : 300);
+        await digitarSql(", ");
+        await tocarB(colCidade); editor.value += "cidade"; pintarEditor(); await espera(calma ? 0 : 300);
+        await digitarSql("\nFROM alunos;");
+        await tocarB($("#sql-executar")); executarSql(); await espera(calma ? 0 : 900);
+        $("#sql-msg").className = "msg"; $("#sql-msg").textContent = "";
+        await tocarB($("#sql-grade"), 2200);
+        await tocarB($("#sql-status"), 1400);
+      },
+      depois: () => { mostrarMissao(); $("#sql-grade").innerHTML = '<p class="vazio">Aperte Executar para ver o resultado aqui.</p>'; } },
+    teste: { fim: "Agora é a sua vez: leia o novo programa e toque na linha com o erro.",
+      rodar: async () => {
+        await tocarB($("#t-deveria").parentElement, 1800);
+        await tocarB($("#t-aconteceu").parentElement, 1800);
+        const certo = $('#t-codigo [data-l="' + PROGRAMAS[progAtual].erro + '"]');
+        await tocarB(certo, 1400); certo.click(); await espera(calma ? 0 : 600);
+        await tocarB($("#t-msg"), 2600);
+      },
+      depois: () => { acertosTeste = 0; $("#t-proximo").click(); } }
+  };
+  $$("#bancada .bdemo").forEach((barra) => {
+    const tipo = barra.dataset.demo, painel = barra.closest('[role="tabpanel"]'), D = DEMOS_B[tipo];
+    const acoes = $(".bdemo-acoes", barra), rotulo = $(".licao-rotulo", barra), explica = $(".bdemo-explica", barra), texto0 = explica.textContent;
+    acoes.addEventListener("click", async (e) => {
+      if (!e.target.closest("[data-bdemo]") || bancadaEmDemo) return;
+      bancadaEmDemo = true; painel.classList.add("em-demo"); barra.classList.add("rodando"); barra.classList.remove("sua-vez");
+      rotulo.textContent = "Demonstração · assistindo"; explica.textContent = texto0; acoes.hidden = true;
+      if (innerWidth < 900) barra.scrollIntoView({ behavior: calma ? "auto" : "smooth", block: "start" });
+      try { await espera(calma ? 0 : 700); await D.rodar(); } catch (err) {}
+      if (D.depois) D.depois();
+      painel.classList.remove("em-demo"); barra.classList.remove("rodando"); barra.classList.add("sua-vez");
+      rotulo.textContent = "Sua vez"; explica.textContent = D.fim;
+      $("[data-bdemo]", barra).textContent = "▶ Ver de novo"; acoes.hidden = false;
+      bancadaEmDemo = false;
+    });
+  });
+
   /* =========================================================
      4. UMA PEQUENA REDE (switch, cabos animados, ping)
      ========================================================= */
@@ -662,6 +736,7 @@
     const linha = document.createElement("div");
     if (classe) linha.className = classe;
     linha.textContent = texto;
+    linha.classList.add("nova-linha");
     log.appendChild(linha);
     while (log.children.length > 60) log.firstChild.remove();
     log.scrollTop = log.scrollHeight;
@@ -725,6 +800,8 @@
     return "ok";
   }
   let ocupada = false;
+  // na demonstração tudo anda mais devagar, para dar tempo de acompanhar
+  const lentidao = () => (typeof emDemo !== "undefined" && emDemo ? 2 : 1);
   async function enviarRede(tipo) {
     if (ocupada) return;
     const de = Number($("#rede-de").value), para = Number($("#rede-para").value);
@@ -733,7 +810,7 @@
     $("#pacote-ico").setAttribute("d", tipo === "arquivo" ? "M-6 -3 H6 M-6 2 H6" : "M-11 -7 L0 2 L11 -7");
     const nome = tipo === "arquivo" ? "trabalho.pdf" : "mensagem";
     escreverLog(PCS[de].nome + " enviando " + (tipo === "arquivo" ? "o arquivo trabalho.pdf" : "uma mensagem") + " para " + PCS[para].nome + "…", "p");
-    const r = await percorrer(de, para, 1400);
+    const r = await percorrer(de, para, 1400 * lentidao());
     if (r === "ok") { saidaRede.className = "msg ok"; saidaRede.textContent = (tipo === "arquivo" ? "Arquivo compartilhado" : "Mensagem entregue") + ": " + PCS[de].nome + " → switch → " + PCS[para].nome + "."; escreverLog("Entregue em " + PCS[para].nome + " (" + PCS[para].ip + ").", "ok"); }
     else if (r === "origem") { saidaRede.className = "msg erro"; saidaRede.textContent = "O " + PCS[de].nome + " está sem cabo: a " + nome + " nem saiu dele."; escreverLog("Falha: " + PCS[de].nome + " não está conectado à rede.", "e"); }
     else { saidaRede.className = "msg erro"; saidaRede.textContent = "O switch tentou entregar, mas o " + PCS[para].nome + " está desconectado."; escreverLog("Falha: " + PCS[para].nome + " não respondeu.", "e"); }
@@ -750,8 +827,8 @@
     escreverLog(PCS[de].nome + "> ping " + PCS[para].ip, "p");
     let recebidos = 0;
     for (let k = 0; k < 4; k++) {
-      const r = await percorrer(de, para, 650);
-      if (r === "ok") { await viajar([pontoPC(PCS[para]), pontoPorta(PCS[para]), pontoPorta(PCS[de]), pontoPC(PCS[de])], 650); recebidos++; escreverLog("Resposta de " + PCS[para].ip + ": bytes=32 tempo<1ms TTL=128", "ok"); }
+      const r = await percorrer(de, para, 650 * lentidao());
+      if (r === "ok") { await viajar([pontoPC(PCS[para]), pontoPorta(PCS[para]), pontoPorta(PCS[de]), pontoPC(PCS[de])], 650 * lentidao()); recebidos++; escreverLog("Resposta de " + PCS[para].ip + ": bytes=32 tempo<1ms TTL=128", "ok"); }
       else if (r === "origem") escreverLog("Falha geral: este computador está sem cabo.", "e");
       else escreverLog("Esgotado o tempo limite do pedido.", "e");
     }
@@ -778,7 +855,7 @@
         { txt: "Compartilhe o arquivo de novo e veja chegar", ok: (e) => e.t === "envio" && e.tipo === "arquivo" && e.de === 0 && e.para === 1 && e.r === "ok" }],
       demo: async () => {
         await caboDemo(1, false); await escolherDemo(0, 1); await apertarDemo("#rede-arq", () => enviarRede("arquivo"));
-        await espera(900); await caboDemo(1, true); await apertarDemo("#rede-arq", () => enviarRede("arquivo"));
+        await espera(calma ? 0 : 1800); await caboDemo(1, true); await apertarDemo("#rede-arq", () => enviarRede("arquivo"));
       } }
   ];
   let licao = 0, faseLicao = "explicar", passoLicao = 0, emDemo = false;
@@ -786,16 +863,16 @@
   const areaRede = $(".rede-area");
   async function escolherDemo(de, para) {
     for (const [id, v] of [["#rede-de", de], ["#rede-para", para]]) {
-      const el = $(id); el.classList.add("demo-toque"); el.value = String(v); await espera(calma ? 0 : 650); el.classList.remove("demo-toque");
+      const el = $(id); el.classList.add("demo-toque"); await espera(calma ? 0 : 700); el.value = String(v); await espera(calma ? 0 : 1100); el.classList.remove("demo-toque"); await espera(calma ? 0 : 300);
     }
   }
   async function apertarDemo(sel, acao) {
-    const b = $(sel); b.classList.add("demo-toque"); await espera(calma ? 0 : 500); b.classList.remove("demo-toque");
+    const b = $(sel); b.classList.add("demo-toque"); await espera(calma ? 0 : 1300); b.classList.remove("demo-toque");
     await acao(); while (ocupada) await espera(100);
   }
   async function caboDemo(i, conectar) {
-    const g = cabos[i]; g.classList.add("demo-cabo"); await espera(calma ? 0 : 600);
-    await definirCabo(i, conectar); g.classList.remove("demo-cabo"); await espera(calma ? 0 : 300);
+    const g = cabos[i]; g.classList.add("demo-cabo"); await espera(calma ? 0 : 1300);
+    await definirCabo(i, conectar); g.classList.remove("demo-cabo"); await espera(calma ? 0 : 800);
   }
   function desenharLicao() {
     const L = LICOES[licao], caixa = $("#licao");
@@ -831,9 +908,9 @@
     while (ocupada) await espera(100);
     // começa sempre do mesmo jeito: todos os cabos ligados
     for (let i = 0; i < PCS.length; i++) if (!ligado[i]) await definirCabo(i, true);
-    await espera(calma ? 0 : 400);
+    await espera(calma ? 0 : 900);
     await LICOES[licao].demo();
-    await espera(calma ? 0 : 600);
+    await espera(calma ? 0 : 1500);
     for (let i = 0; i < PCS.length; i++) if (!ligado[i]) await definirCabo(i, true);
     areaRede.classList.remove("em-demo"); emDemo = false;
     faseLicao = "vez"; passoLicao = 0;

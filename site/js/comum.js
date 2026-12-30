@@ -102,8 +102,8 @@
     espaco(P.baixo.length > 3 ? 440 : 410, P.baixo.length > 3 ? 122 : 110, P.baixo.length).forEach((x, k) => { pos[P.baixo[k]] = { x: x, y: 430, lado: compacto ? "cima" : "baixo" }; });
     const caminho = "M40 90 H470 A50 50 0 0 1 520 140 V380 A50 50 0 0 1 470 430 H40";
     let s = '<svg class="mapa" viewBox="0 0 600 520" role="img" aria-label="Percurso em U na quadra: começa no estande 1 e termina no 9">' +
-      '<rect x="14" y="14" width="572" height="492" rx="6" fill="#0a1022" stroke="#22345e" stroke-width="2"/>' +
-      '<g fill="none" stroke="#1a2a4f" stroke-width="2"><line x1="300" y1="14" x2="300" y2="506"/><circle cx="300" cy="260" r="58"/><rect x="14" y="190" width="70" height="140"/><rect x="516" y="190" width="70" height="140"/></g>' +
+      '<rect x="14" y="14" width="572" height="492" rx="6" fill="#0a1022" stroke="#22345e" stroke-width="2" pointer-events="none"/>' +
+      '<g fill="none" stroke="#1a2a4f" stroke-width="2" pointer-events="none"><line x1="300" y1="14" x2="300" y2="506"/><circle cx="300" cy="260" r="58"/><rect x="14" y="190" width="70" height="140"/><rect x="516" y="190" width="70" height="140"/></g>' +
       '<text x="270" y="266" text-anchor="middle" fill="#3d5a9e" font-family="Sora, sans-serif" font-size="18" font-weight="700">Quadra</text>' +
       '<path d="' + caminho + '" fill="none" stroke="#2f63e0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<text x="40" y="64" fill="#9db8ff" font-family="Inter, sans-serif" font-size="15" font-weight="700">Entrada</text>' +
@@ -124,8 +124,9 @@
       } else {
         rot = '<text class="rot' + (compacto ? " rot-c" : "") + '" text-anchor="middle">' + linhas.map((l, i) => '<tspan x="' + p.x + '" y="' + (p.y + 46 + i * (compacto ? 16 : 18)) + '">' + esc(l) + "</tspan>").join("") + "</text>";
       }
-      const g = (prox ? '<circle class="pulso" cx="' + p.x + '" cy="' + p.y + '" r="34" fill="none" stroke="#9db8ff" stroke-width="3"/>' : "") +
-        '<circle class="parada" cx="' + p.x + '" cy="' + p.y + '" r="25" fill="' + (feito ? "#2f63e0" : "#fff") + '" stroke="' + (feito ? "#fff" : "#2f63e0") + '" stroke-width="5"/>' +
+      // paradas em quadrado de canto levemente arredondado, no padrão dos botões do site
+      const g = (prox ? '<rect class="pulso" x="' + (p.x - 33) + '" y="' + (p.y - 33) + '" width="66" height="66" rx="8" fill="none" stroke="#9db8ff" stroke-width="3"/>' : "") +
+        '<rect class="parada" x="' + (p.x - 24) + '" y="' + (p.y - 24) + '" width="48" height="48" rx="6" data-cx="' + p.x + '" data-cy="' + p.y + '" fill="' + (feito ? "#2f63e0" : "#fff") + '" stroke="' + (feito ? "#fff" : "#2f63e0") + '" stroke-width="5"/>' +
         '<text class="num" x="' + p.x + '" y="' + (p.y + 7) + '" text-anchor="middle" font-family="Sora, sans-serif" font-size="20" font-weight="800" fill="' + (feito ? "#fff" : "#050608") + '">' + e.n + "</text>" + rot;
       s += o.links ? '<a href="estandes.html#estande-' + e.n + '" aria-label="Estande ' + e.n + ": " + esc(e.nome) + '">' + g + "</a>"
         : o.pistas ? '<g class="parada-g" data-n="' + e.n + '" tabindex="0" role="button" aria-label="Estande ' + e.n + ": " + esc(e.curto) + '">' + g + "</g>"
@@ -368,9 +369,9 @@
         '<span class="eb-seta-lugar" data-seta="estandes">' + SETA + '</span><span class="eb-seta-lugar" data-seta="apresentacao">' + SETA + '</span><span class="eb-seta-lugar" data-seta="passaporte">' + SETA + "</span>" +
         '<p class="eb-logo" id="eb-logo"><span class="eb-logo-texto eb-anim" data-texto="Logo estará disponível para visualização com um clique">Logo estará disponível para visualização com um clique</span></p>' +
         "</div>" +
-        '<p class="eb-compartilhar"><button type="button" class="botao" id="eb-compartilhar">' + (window.WT_ICO_COMP || "") + "Compartilhe com um amigo</button></p>" +
         "</div>" +
-        '<aside class="eb-qr" aria-label="QR Code do site"><img src="img/qrcode.svg" alt="QR Code para abrir o site do WorkTech" width="120" height="120"><span><b>Abra no celular</b>' + esc(WT.evento.siteCurto || "") + "</span></aside>";
+        '<aside class="eb-qr" aria-label="QR Code e compartilhar o site"><img src="img/qrcode.svg" alt="QR Code para abrir o site do WorkTech" width="120" height="120"><span class="eb-qr-txt">' +
+        '<span class="eb-qr-site">' + esc(WT.evento.siteCurto || "") + '</span><button type="button" class="eb-qr-comp" id="eb-compartilhar" aria-label="Compartilhe com um amigo">' + (window.WT_ICO_COMP || "") + "<span>Compartilhe com um amigo</span></button></span></aside>";
       document.body.appendChild(tela);
       $$(".eb-recarregar", tela).forEach((b) => b.addEventListener("click", () => location.reload()));
       $("#eb-compartilhar", tela).addEventListener("click", () => window.compartilharSite && window.compartilharSite());
@@ -463,7 +464,7 @@
       $$(".parada-g", caixa).forEach((x) => x.classList.toggle("ativa", x === gEl));
       balao.innerHTML = "<small>Estande " + String(n).padStart(2, "0") + "</small><b>" + esc(e.curto) + "</b><span>" + esc((WT.pistas || {})[n] || "") + "</span>";
       balao.hidden = false;
-      const c = gEl.querySelector("circle.parada").getBoundingClientRect(), r = caixa.getBoundingClientRect();
+      const c = gEl.querySelector(".parada").getBoundingClientRect(), r = caixa.getBoundingClientRect();
       const larg = balao.offsetWidth, alt = balao.offsetHeight;
       let x = c.left + c.width / 2 - r.left - larg / 2;
       x = Math.max(6, Math.min(r.width - larg - 6, x));

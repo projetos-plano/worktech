@@ -17,6 +17,15 @@
     if (atual) linhas.push(atual);
     return linhas;
   }
+  // quadrado de cantos levemente arredondados, centrado em (0, 0): o mesmo padrão dos botões do site
+  function quadrado(g, R, r) {
+    g.beginPath();
+    g.moveTo(-R + r, -R); g.lineTo(R - r, -R); g.quadraticCurveTo(R, -R, R, -R + r);
+    g.lineTo(R, R - r); g.quadraticCurveTo(R, R, R - r, R);
+    g.lineTo(-R + r, R); g.quadraticCurveTo(-R, R, -R, R - r);
+    g.lineTo(-R, -R + r); g.quadraticCurveTo(-R, -R, -R + r, -R);
+    g.closePath();
+  }
   function imagemPassaporte(visitados, nomeDigitado) {
     const W = 1080, H = 1350, c = document.createElement("canvas");
     c.width = W; c.height = H;
@@ -44,14 +53,14 @@
       const x = col[i % 3], y = lin[Math.floor(i / 3)], feito = visitados.includes(e.n);
       g.save(); g.translate(x, y);
       if (feito) {
-        g.rotate(-0.14);
-        g.fillStyle = "#13245a"; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
-        g.strokeStyle = "#2f63e0"; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, R, 0, 7); g.stroke();
-        g.strokeStyle = "rgba(157,184,255,.6)"; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, R - 16, 0, 7); g.stroke();
+        g.rotate(-0.1);
+        g.fillStyle = "#13245a"; quadrado(g, R, 12); g.fill();
+        g.strokeStyle = "#2f63e0"; g.lineWidth = 10; quadrado(g, R, 12); g.stroke();
+        g.strokeStyle = "rgba(157,184,255,.6)"; g.lineWidth = 3; quadrado(g, R - 16, 6); g.stroke();
         g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "800 52px Sora, 'Segoe UI', sans-serif"; g.fillText(String(e.n).padStart(2, "0"), 0, 6);
         g.fillStyle = "#9db8ff"; g.font = "700 18px 'JetBrains Mono', Consolas, monospace"; g.fillText("VISITADO", 0, 38);
       } else {
-        g.strokeStyle = "#3a4762"; g.lineWidth = 4; g.setLineDash([12, 10]); g.beginPath(); g.arc(0, 0, R, 0, 7); g.stroke(); g.setLineDash([]);
+        g.strokeStyle = "#3a4762"; g.lineWidth = 4; g.setLineDash([12, 10]); quadrado(g, R, 12); g.stroke(); g.setLineDash([]);
         g.fillStyle = "#5a6272"; g.textAlign = "center"; g.font = "800 52px Sora, 'Segoe UI', sans-serif"; g.fillText(String(e.n).padStart(2, "0"), 0, 18);
       }
       g.restore();
@@ -64,10 +73,8 @@
     g.fillStyle = "#2f63e0"; g.fillRect(90, 1215, (W - 180) * n / total, 14);
     g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "700 30px Inter, 'Segoe UI', sans-serif";
     g.fillText(n === total ? "Percurso completo! 9 de 9 estandes" : n + " de " + total + " estandes visitados", 90, 1196);
-    const hoje = new Date();
-    g.textAlign = "right"; g.fillStyle = "#aab3c5"; g.font = "500 24px Inter, 'Segoe UI', sans-serif";
-    g.fillText(String(hoje.getDate()).padStart(2, "0") + "/" + String(hoje.getMonth() + 1).padStart(2, "0") + "/" + hoje.getFullYear(), W - 90, 1196);
-    g.textAlign = "center"; g.fillText("Colégio Plano · Curso Técnico em Informática", W / 2, 1275);
+    g.textAlign = "center"; g.fillStyle = "#aab3c5"; g.font = "500 24px Inter, 'Segoe UI', sans-serif";
+    g.fillText("Colégio Plano · Curso Técnico em Informática", W / 2, 1275);
     return c.toDataURL("image/png");
   }
 

@@ -150,6 +150,28 @@
 .abas { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 18px; }
 .abas button { min-height: 46px; padding: 0 18px; border-radius: 4px; border: 1.5px solid var(--linha); background: var(--branco); font: 600 15px var(--texto); cursor: pointer; color: var(--preto); }
 .abas button[aria-selected="true"] { background: var(--preto); color: var(--branco); border-color: var(--preto); }
+/* bancada: primeiro a pessoa escolhe o que quer testar (nada vem aberto) */
+.banc-escolha { text-align: center; font: 700 clamp(18px, 2vw, 22px) var(--titulo); margin: 26px 0 0; }
+.banc-abas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 820px; margin: 14px auto 22px; gap: 10px; }
+.banc-abas button { min-height: 0; padding: 16px 10px; display: grid; justify-items: center; gap: 6px; border-width: 2px; }
+.banc-abas button b { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 4px; background: var(--preto); color: #fff; font: 800 18px var(--mono); }
+.banc-abas button span { font: 700 15px var(--texto); text-align: center; }
+.banc-abas button:hover { border-color: var(--azul-vivo); }
+.banc-abas button[aria-selected="true"] { background: var(--preto); border-color: var(--preto); }
+.banc-abas button[aria-selected="true"] b { background: var(--azul-vivo); }
+.bancada-escolhida .banc-escolha { display: none; }
+@media (max-width: 640px) { .banc-abas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* bancada: demonstração antes de cada prática */
+.bdemo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 22px; align-items: center; margin: 0 0 20px; padding: 16px 20px; border-radius: 4px; background: var(--preto); color: #fff; }
+.bdemo h3 { margin: 2px 0 4px; font-size: clamp(18px, 2vw, 21px); }
+.bdemo-explica { margin: 0; color: #d6dcea; }
+.bdemo .botao.ver { background: var(--azul-vivo); color: #fff; border-color: var(--azul-vivo); white-space: nowrap; }
+.bdemo.rodando { box-shadow: 0 0 0 3px var(--azul-vivo); }
+.bdemo.sua-vez { background: #10331f; }
+[role="tabpanel"].em-demo .codigo input, [role="tabpanel"].em-demo button:not([data-bdemo]), [role="tabpanel"].em-demo textarea, [role="tabpanel"].em-demo #t-codigo { pointer-events: none; }
+@media (max-width: 640px) { .bdemo { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } }
+/* minigames mais próximos: menos espaço entre um jogo e o próximo */
+.faixa[data-minigame] { padding-block: clamp(30px, 4vw, 56px); }
 .codigo { background: #0b0f17; color: #e6ebf5; border-radius: 4px; padding: 18px 20px; font: 15px/1.7 var(--mono); overflow-x: auto; margin: 0; }
 .codigo .k { color: #8fb0ff; } .codigo .s { color: #a5e3b6; } .codigo .c { color: #6f7a90; } .codigo .n { color: #ffcf8a; }
 .codigo input { font: inherit; background: #182238; color: #a5e3b6; border: 1px dashed #4b6bb8; border-radius: 4px; padding: 0 6px; width: auto; min-height: 0; }
@@ -276,6 +298,11 @@ table.dados th { background: var(--gelo); font-size: 13px; }
 .rede .tela-pc { transition: fill .4s; }
 .rede-log { min-height: 170px; max-height: 240px; overflow-y: auto; font-size: 14px; margin-top: 16px; }
 .rede-log .ok { color: #8ef0b0; } .rede-log .e { color: #ff8a80; } .rede-log .p { color: #8fb0ff; }
+/* cada linha nova do registro chega destacada e vai assentando, para o olho acompanhar */
+.rede-log .nova-linha { animation: log-nova 2.4s ease-out; border-radius: 2px; }
+@keyframes log-nova { 0% { background: var(--azul-vivo); color: #fff; font-weight: 700; padding-left: 8px; } 60% { background: rgba(47, 99, 224, .35); padding-left: 8px; } 100% { background: transparent; padding-left: 0; } }
+.rede-area.em-demo #rede-saida, .rede-area.em-demo .msg { font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .rede-log .nova-linha { animation: none; } }
 
 /* item */
 #item { position: relative; overflow: hidden; }
@@ -354,8 +381,11 @@ table.dados th { background: var(--gelo); font-size: 13px; }
 .licao.ok-licao { background: #10331f; }
 .rede-area.em-demo .painel button, .rede-area.em-demo .painel select, .rede-area.em-demo #rede-svg { pointer-events: none; }
 .rede-area.em-demo .painel { box-shadow: 0 0 0 3px var(--azul-vivo); }
-.demo-toque { position: relative; box-shadow: 0 0 0 4px #9db8ff !important; transform: scale(.96); transition: transform .15s; }
-#rede-svg .cabo.demo-cabo .vis { stroke: #9db8ff; }
+/* destaque da demonstração: anel branco e azul que pulsa, bem visível no claro e no escuro */
+.demo-toque { position: relative; z-index: 1; outline: none; box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--azul-vivo), 0 0 26px 8px rgba(47, 99, 224, .55) !important; transform: scale(1.04); transition: transform .2s, box-shadow .2s; animation: demo-pulso 1s ease-in-out infinite; }
+@keyframes demo-pulso { 50% { box-shadow: 0 0 0 3px #fff, 0 0 0 10px var(--azul-vivo), 0 0 34px 12px rgba(47, 99, 224, .65) !important; } }
+@media (prefers-reduced-motion: reduce) { .demo-toque { animation: none; transform: none; } }
+#rede-svg .cabo.demo-cabo .vis { stroke: #fff; stroke-width: 9; filter: drop-shadow(0 0 6px #2f63e0); }
 @media (max-width: 760px) {
   .licao { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   .licao-passos { grid-auto-flow: column; justify-content: start; }
@@ -510,16 +540,18 @@ table.dados th { background: var(--gelo); font-size: 13px; }
 <!-- ===================== BANCADA DE PRÁTICAS ===================== -->
 <section class="faixa" id="bancada" data-minigame="bancada">
   <div class="miolo">
-    <div class="ativ-cab"><h2>Bancada de práticas</h2><div class="info"><span>Estandes 03 e 05</span></div></div>
-    <p class="lead">Nos Estandes 03 e 05 há computadores para você mexer em programas de verdade. Treine aqui os mesmos desafios: C, Java e teste de software no 03, SQL no 05.</p>
-    <div class="abas" role="tablist" aria-label="Desafios da bancada">
-      <button type="button" role="tab" id="aba-c" aria-selected="true" aria-controls="painel-c">Linguagem C</button>
-      <button type="button" role="tab" id="aba-java" aria-selected="false" aria-controls="painel-java">Java</button>
-      <button type="button" role="tab" id="aba-sql" aria-selected="false" aria-controls="painel-sql">SQL</button>
-      <button type="button" role="tab" id="aba-teste" aria-selected="false" aria-controls="painel-teste">Teste de software</button>
+    <div class="ativ-cab"><h2>Bancada de práticas</h2><div class="info"><span>Computadores da prática</span></div></div>
+    <p class="lead">Nas duas curvas do percurso ficam as fileiras de computadores, onde os alunos mostram programas de verdade em C, Java, SQL e teste de software. Aqui você treina os mesmos desafios, antes ou depois da visita.</p>
+    <p class="banc-escolha" id="banc-escolha">Escolha o que você quer testar:</p>
+    <div class="abas banc-abas" role="tablist" aria-label="Desafios da bancada">
+      <button type="button" role="tab" id="aba-c" aria-selected="false" aria-controls="painel-c" tabindex="0"><b>C</b><span>Linguagem C</span></button>
+      <button type="button" role="tab" id="aba-java" aria-selected="false" aria-controls="painel-java" tabindex="-1"><b>J</b><span>Java</span></button>
+      <button type="button" role="tab" id="aba-sql" aria-selected="false" aria-controls="painel-sql" tabindex="-1"><b>DB</b><span>SQL</span></button>
+      <button type="button" role="tab" id="aba-teste" aria-selected="false" aria-controls="painel-teste" tabindex="-1"><b>✓</b><span>Teste de software</span></button>
     </div>
 
-    <div role="tabpanel" id="painel-c" aria-labelledby="aba-c">
+    <div role="tabpanel" id="painel-c" aria-labelledby="aba-c" hidden>
+      <div class="bdemo" data-demo="c"><div class="bdemo-txt"><p class="licao-rotulo">Demonstração</p><h3>Veja como funciona</h3><p class="bdemo-explica">Assista: a demonstração muda a quantidade e a frase do programa e aperta Compilar e executar. Depois é a sua vez.</p></div><div class="bdemo-acoes"><button class="botao ver pequeno" type="button" data-bdemo="c">▶ Ver demonstração</button></div></div>
       <div class="duas" style="margin-top:0">
         <div>
           <h3>Mude a frase e veja o resultado</h3>
@@ -543,6 +575,7 @@ table.dados th { background: var(--gelo); font-size: 13px; }
     </div>
 
     <div role="tabpanel" id="painel-java" aria-labelledby="aba-java" hidden>
+      <div class="bdemo" data-demo="java"><div class="bdemo-txt"><p class="licao-rotulo">Demonstração</p><h3>Veja como funciona</h3><p class="bdemo-explica">Assista: a demonstração troca o título da janela e o texto do botão, executa o programa e clica no botão da janela.</p></div><div class="bdemo-acoes"><button class="botao ver pequeno" type="button" data-bdemo="java">▶ Ver demonstração</button></div></div>
       <div class="duas" style="margin-top:0">
         <div>
           <h3>Abra uma janela e mude o texto do botão</h3>
@@ -567,6 +600,7 @@ table.dados th { background: var(--gelo); font-size: 13px; }
     </div>
 
     <div role="tabpanel" id="painel-sql" aria-labelledby="aba-sql" hidden>
+      <div class="bdemo" data-demo="sql"><div class="bdemo-txt"><p class="licao-rotulo">Demonstração</p><h3>Veja como funciona</h3><p class="bdemo-explica">Assista: a demonstração monta uma consulta tocando nas colunas, aperta Executar e mostra onde aparece o resultado.</p></div><div class="bdemo-acoes"><button class="botao ver pequeno" type="button" data-bdemo="sql">▶ Ver demonstração</button></div></div>
       <div id="sql"></div>
       <div class="sql-intro">
         <h3>Consulte o banco de dados da escola</h3>
@@ -638,6 +672,7 @@ table.dados th { background: var(--gelo); font-size: 13px; }
     </div>
 
     <div role="tabpanel" id="painel-teste" aria-labelledby="aba-teste" hidden>
+      <div class="bdemo" data-demo="teste"><div class="bdemo-txt"><p class="licao-rotulo">Demonstração</p><h3>Veja como funciona</h3><p class="bdemo-explica">Assista: a demonstração lê o que o programa deveria fazer, compara com o que aconteceu e toca na linha com o erro.</p></div><div class="bdemo-acoes"><button class="botao ver pequeno" type="button" data-bdemo="teste">▶ Ver demonstração</button></div></div>
       <div class="duas" style="margin-top:0">
         <div>
           <h3>Encontre o erro escondido</h3>
