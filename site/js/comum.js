@@ -72,8 +72,8 @@
       for (let i = 0; i < qtd; i++) {
         const ang = qtd === 1 ? (g0 + g1) / 2 : g0 + (g1 - g0) * i / (qtd - 1), q = pt(cx, cy, r, ang);
         g += '<g transform="translate(' + q[0].toFixed(1) + " " + q[1].toFixed(1) + ') scale(1.15)">' +
-          '<rect x="-11" y="-8" width="22" height="14" rx="2.5" fill="#0d1a3a" stroke="#9db8ff" stroke-width="1.8"/>' +
-          '<rect x="-7.5" y="-4.5" width="15" height="7" rx="1" fill="#2f63e0"/>' +
+          '<rect x="-11" y="-8" width="22" height="14" rx="0" fill="#0d1a3a" stroke="#9db8ff" stroke-width="1.8"/>' +
+          '<rect x="-7.5" y="-4.5" width="15" height="7" rx="0" fill="#2f63e0"/>' +
           '<path d="M-2 6v3M-5 9.5h10" stroke="#9db8ff" stroke-width="1.8" stroke-linecap="round"/></g>';
       }
       return g + "</g>";
@@ -102,7 +102,7 @@
     espaco(P.baixo.length > 3 ? 440 : 410, P.baixo.length > 3 ? 122 : 110, P.baixo.length).forEach((x, k) => { pos[P.baixo[k]] = { x: x, y: 430, lado: compacto ? "cima" : "baixo" }; });
     const caminho = "M40 90 H470 A50 50 0 0 1 520 140 V380 A50 50 0 0 1 470 430 H40";
     let s = '<svg class="mapa" viewBox="0 0 600 520" role="group" aria-label="Percurso em U na quadra: começa no estande 1 e termina no 9">' +
-      '<rect x="14" y="14" width="572" height="492" rx="6" fill="#0a1022" stroke="#22345e" stroke-width="2" pointer-events="none"/>' +
+      '<rect x="14" y="14" width="572" height="492" rx="0" fill="#0a1022" stroke="#22345e" stroke-width="2" pointer-events="none"/>' +
       '<g fill="none" stroke="#1a2a4f" stroke-width="2" pointer-events="none"><line x1="300" y1="14" x2="300" y2="506"/><circle cx="300" cy="260" r="58"/><rect x="14" y="190" width="70" height="140"/><rect x="516" y="190" width="70" height="140"/></g>' +
       '<text x="270" y="266" text-anchor="middle" fill="#3d5a9e" font-family="Archivo, sans-serif" font-size="18" font-weight="700">Quadra</text>' +
       '<path d="' + caminho + '" fill="none" stroke="#2f63e0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -125,8 +125,8 @@
         rot = '<text class="rot' + (compacto ? " rot-c" : "") + '" text-anchor="middle">' + linhas.map((l, i) => '<tspan x="' + p.x + '" y="' + (p.y + 46 + i * (compacto ? 16 : 18)) + '">' + esc(l) + "</tspan>").join("") + "</text>";
       }
       // paradas em quadrado de canto levemente arredondado, no padrão dos botões do site
-      const g = (prox ? '<rect class="pulso" x="' + (p.x - 33) + '" y="' + (p.y - 33) + '" width="66" height="66" rx="8" fill="none" stroke="#9db8ff" stroke-width="3"/>' : "") +
-        '<rect class="parada" x="' + (p.x - 24) + '" y="' + (p.y - 24) + '" width="48" height="48" rx="6" data-cx="' + p.x + '" data-cy="' + p.y + '" fill="' + (feito ? "#2f63e0" : "#fff") + '" stroke="' + (feito ? "#fff" : "#2f63e0") + '" stroke-width="5"/>' +
+      const g = (prox ? '<rect class="pulso" x="' + (p.x - 33) + '" y="' + (p.y - 33) + '" width="66" height="66" rx="0" fill="none" stroke="#9db8ff" stroke-width="3"/>' : "") +
+        '<rect class="parada" x="' + (p.x - 24) + '" y="' + (p.y - 24) + '" width="48" height="48" rx="0" data-cx="' + p.x + '" data-cy="' + p.y + '" fill="' + (feito ? "#2f63e0" : "#fff") + '" stroke="' + (feito ? "#fff" : "#2f63e0") + '" stroke-width="5"/>' +
         '<text class="num" x="' + p.x + '" y="' + (p.y + 7) + '" text-anchor="middle" font-family="Archivo, sans-serif" font-size="20" font-weight="800" fill="' + (feito ? "#fff" : "#050608") + '">' + e.n + "</text>" + rot;
       s += o.links ? '<a href="estandes.html#estande-' + e.n + '" aria-label="Estande ' + e.n + ": " + esc(e.nome) + '">' + g + "</a>"
         : o.pistas ? '<g class="parada-g" data-n="' + e.n + '" tabindex="0" role="button" aria-label="Estande ' + e.n + ": " + esc(e.curto) + '">' + g + "</g>"
@@ -142,7 +142,7 @@
     const icone = {
       inicio: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
       estandes: '<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>',
-      jogos: '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r="1"/><circle cx="18" cy="14.5" r="1"/>',
+      jogos: '<rect x="3" y="7" width="18" height="11" rx="0"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r="1"/><circle cx="18" cy="14.5" r="1"/>',
       participe: '<path d="M5 5h14v10H9l-4 4z"/><path d="M9 9h6M9 12h4"/>'
     };
     const abas = [["index.html", "Início", "inicio"], ["estandes.html", "Estandes", "estandes"], ["atividades.html", "Minigames", "jogos"], ["evento.html", "Participe", "participe"]];
@@ -315,9 +315,9 @@
      3. Participe do WorkTech (10 s)
      4. Venha ver de perto, testar e aprender, com o contador e os botões ainda trancados (12 s) */
   const TEMPOS_CENA = window.WT_TESTE_TEMPOS || [12000, 10000, 10000, 12000];
-  const CELULAR = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>';
+  const CELULAR = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="0"/><path d="M11 18h2"/></svg>';
   const SETA = '<svg class="eb-seta" viewBox="0 0 24 44" width="24" height="44" aria-hidden="true"><g class="eb-seta-sombra"><path d="M12 40V6M4 14l8-8 8 8"/></g><path d="M12 40V6M4 14l8-8 8 8"/></svg>';
-  const cadeado = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const cadeado = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="0"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   let cenaAtual = 1, relogioCena = 0, trocando = false;
   function mostrarEmBreve() {
     document.documentElement.classList.add("em-breve-ativo");
@@ -485,7 +485,7 @@
   /* A apresentação é o próprio modo telão, numa moldura 16:9 dentro da janela */
   function janelaApresentacao(miolo) {
     miolo.innerHTML = '<p class="eb-j-selo">Em breve</p><h2>A apresentação do WorkTech</h2><p class="eb-j-sub">É o que vai passar no telão da quadra no dia do evento.</p>' +
-      '<p class="eb-vire"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 9a9 9 0 0 1 4-6M21 15a9 9 0 0 1-4 6"/></svg>Vire o celular na horizontal para ver melhor</p>' +
+      '<p class="eb-vire"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="0"/><path d="M3 9a9 9 0 0 1 4-6M21 15a9 9 0 0 1-4 6"/></svg>Vire o celular na horizontal para ver melhor</p>' +
       '<div class="eb-j-tela"><iframe src="telao.html?embutido" title="Apresentação do WorkTech" allow="fullscreen" allowfullscreen></iframe></div>';
   }
 

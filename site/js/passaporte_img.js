@@ -35,7 +35,7 @@
     g.fillStyle = fundo; g.fillRect(0, 0, W, H);
     // moldura pontilhada, como a página de um passaporte
     g.strokeStyle = "rgba(157,184,255,.35)"; g.lineWidth = 3; g.setLineDash([14, 12]);
-    g.beginPath(); g.roundRect ? g.roundRect(40, 40, W - 80, H - 80, 36) : g.rect(40, 40, W - 80, H - 80); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.roundRect ? g.roundRect(40, 40, W - 80, H - 80, 0) : g.rect(40, 40, W - 80, H - 80); g.stroke(); g.setLineDash([]);
     if (logo.complete && logo.naturalWidth) { const lw = 260; g.drawImage(logo, 90, 90, lw, lw * logo.naturalHeight / logo.naturalWidth); }
     g.textAlign = "right"; g.fillStyle = "#9db8ff"; g.font = "700 30px Archivo, 'Segoe UI', sans-serif";
     g.fillText("PASSAPORTE", W - 90, 130);
