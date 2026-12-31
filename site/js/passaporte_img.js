@@ -37,15 +37,15 @@
     g.strokeStyle = "rgba(157,184,255,.35)"; g.lineWidth = 3; g.setLineDash([14, 12]);
     g.beginPath(); g.roundRect ? g.roundRect(40, 40, W - 80, H - 80, 36) : g.rect(40, 40, W - 80, H - 80); g.stroke(); g.setLineDash([]);
     if (logo.complete && logo.naturalWidth) { const lw = 260; g.drawImage(logo, 90, 90, lw, lw * logo.naturalHeight / logo.naturalWidth); }
-    g.textAlign = "right"; g.fillStyle = "#9db8ff"; g.font = "700 30px Inter, 'Segoe UI', sans-serif";
+    g.textAlign = "right"; g.fillStyle = "#9db8ff"; g.font = "700 30px Archivo, 'Segoe UI', sans-serif";
     g.fillText("PASSAPORTE", W - 90, 130);
-    g.font = "800 64px Sora, 'Segoe UI', sans-serif";
+    g.font = "800 64px Archivo, 'Segoe UI', sans-serif";
     const w2 = g.measureText("Tech").width;
     g.fillStyle = "#2f63e0"; g.fillText("Tech", W - 90, 200); g.fillStyle = "#fff"; g.fillText("Work", W - 90 - w2, 200);
     const nome = String(nomeDigitado || "").trim();
-    g.textAlign = "left"; g.fillStyle = "#aab3c5"; g.font = "500 30px Inter, 'Segoe UI', sans-serif";
+    g.textAlign = "left"; g.fillStyle = "#aab3c5"; g.font = "500 30px Archivo, 'Segoe UI', sans-serif";
     g.fillText(nome ? "Visitante" : "Percurso do WorkTech", 90, 300);
-    g.fillStyle = "#fff"; g.font = "800 50px Sora, 'Segoe UI', sans-serif";
+    g.fillStyle = "#fff"; g.font = "800 50px Archivo, 'Segoe UI', sans-serif";
     g.fillText(nome || "Colégio Plano", 90, 360);
     // 9 carimbos em 3 x 3
     const col = [250, 540, 830], lin = [495, 735, 975], R = 80;
@@ -57,23 +57,23 @@
         g.fillStyle = "#13245a"; quadrado(g, R, 12); g.fill();
         g.strokeStyle = "#2f63e0"; g.lineWidth = 10; quadrado(g, R, 12); g.stroke();
         g.strokeStyle = "rgba(157,184,255,.6)"; g.lineWidth = 3; quadrado(g, R - 16, 6); g.stroke();
-        g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "800 52px Sora, 'Segoe UI', sans-serif"; g.fillText(String(e.n).padStart(2, "0"), 0, 6);
+        g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "800 52px Archivo, 'Segoe UI', sans-serif"; g.fillText(String(e.n).padStart(2, "0"), 0, 6);
         g.fillStyle = "#9db8ff"; g.font = "700 18px 'JetBrains Mono', Consolas, monospace"; g.fillText("VISITADO", 0, 38);
       } else {
         g.strokeStyle = "#3a4762"; g.lineWidth = 4; g.setLineDash([12, 10]); quadrado(g, R, 12); g.stroke(); g.setLineDash([]);
-        g.fillStyle = "#5a6272"; g.textAlign = "center"; g.font = "800 52px Sora, 'Segoe UI', sans-serif"; g.fillText(String(e.n).padStart(2, "0"), 0, 18);
+        g.fillStyle = "#5a6272"; g.textAlign = "center"; g.font = "800 52px Archivo, 'Segoe UI', sans-serif"; g.fillText(String(e.n).padStart(2, "0"), 0, 18);
       }
       g.restore();
-      g.textAlign = "center"; g.fillStyle = feito ? "#e2e7f2" : "#6f7a90"; g.font = "600 22px Inter, 'Segoe UI', sans-serif";
+      g.textAlign = "center"; g.fillStyle = feito ? "#e2e7f2" : "#6f7a90"; g.font = "600 22px Archivo, 'Segoe UI', sans-serif";
       quebrarLinhas(g, e.curto, 260).slice(0, 2).forEach((l, k) => g.fillText(l, x, y + R + 34 + k * 26));
     });
     // progresso
     const n = visitados.length, total = WT.estandes.length;
     g.fillStyle = "#1a2232"; g.fillRect(90, 1215, W - 180, 14);
     g.fillStyle = "#2f63e0"; g.fillRect(90, 1215, (W - 180) * n / total, 14);
-    g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "700 30px Inter, 'Segoe UI', sans-serif";
+    g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "700 30px Archivo, 'Segoe UI', sans-serif";
     g.fillText(n === total ? "Percurso completo! 9 de 9 estandes" : n + " de " + total + " estandes visitados", 90, 1196);
-    g.textAlign = "center"; g.fillStyle = "#aab3c5"; g.font = "500 24px Inter, 'Segoe UI', sans-serif";
+    g.textAlign = "center"; g.fillStyle = "#aab3c5"; g.font = "500 24px Archivo, 'Segoe UI', sans-serif";
     g.fillText("Colégio Plano · Curso Técnico em Informática", W / 2, 1275);
     return c.toDataURL("image/png");
   }

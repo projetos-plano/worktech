@@ -45,12 +45,12 @@
       g.drawImage(logoImg, (W - lw) / 2, 60, lw, lh);
     }
     g.textAlign = "center"; g.fillStyle = "#aab3c5";
-    g.font = "500 34px Inter, 'Segoe UI', sans-serif";
+    g.font = "500 34px Archivo, 'Segoe UI', sans-serif";
     g.fillText("Assim o computador escreve", W / 2, 260);
     // nome grande, ajustado à largura
     let tam = 120;
-    g.font = "800 " + tam + "px Sora, 'Segoe UI', sans-serif";
-    while (g.measureText(t).width > W - 140 && tam > 50) { tam -= 4; g.font = "800 " + tam + "px Sora, 'Segoe UI', sans-serif"; }
+    g.font = "800 " + tam + "px Archivo, 'Segoe UI', sans-serif";
+    while (g.measureText(t).width > W - 140 && tam > 50) { tam -= 4; g.font = "800 " + tam + "px Archivo, 'Segoe UI', sans-serif"; }
     g.fillStyle = "#ffffff"; g.fillText(t, W / 2, 260 + 30 + tam);
     // códigos: uma ou duas colunas
     const letras = Array.from(t), duas = letras.length > 8;
@@ -66,12 +66,12 @@
       const cod = paraBin(ch);
       g.font = "700 " + fonte + "px 'JetBrains Mono', Consolas, monospace";
       const larg = g.measureText("0").width;
-      g.font = "800 " + fonte + "px Sora, 'Segoe UI', sans-serif";
+      g.font = "800 " + fonte + "px Archivo, 'Segoe UI', sans-serif";
       const vao = g.measureText("W").width + larg * .7; // espaço da letra mais larga
       const totalW = vao + larg * 8;
       let x = cx - totalW / 2;
       g.textAlign = "left";
-      g.fillStyle = "#ffffff"; g.font = "800 " + fonte + "px Sora, 'Segoe UI', sans-serif";
+      g.fillStyle = "#ffffff"; g.font = "800 " + fonte + "px Archivo, 'Segoe UI', sans-serif";
       g.fillText(ch === " " ? "·" : ch, x, y);
       x += vao;
       g.font = "700 " + fonte + "px 'JetBrains Mono', Consolas, monospace";
@@ -79,10 +79,10 @@
     });
     // rodapé
     g.textAlign = "center";
-    g.font = "800 64px Sora, 'Segoe UI', sans-serif";
+    g.font = "800 64px Archivo, 'Segoe UI', sans-serif";
     const w1 = g.measureText("Work").width, w2 = g.measureText("Tech").width, x0 = W / 2 - (w1 + w2) / 2;
     g.textAlign = "left"; g.fillStyle = "#ffffff"; g.fillText("Work", x0, 1240); g.fillStyle = "#2f63e0"; g.fillText("Tech", x0 + w1, 1240);
-    g.textAlign = "center"; g.fillStyle = "#aab3c5"; g.font = "500 28px Inter, 'Segoe UI', sans-serif";
+    g.textAlign = "center"; g.fillStyle = "#aab3c5"; g.font = "500 28px Archivo, 'Segoe UI', sans-serif";
     g.fillText("Colégio Plano · Curso Técnico em Informática", W / 2, 1295);
     return c;
   }
@@ -714,14 +714,14 @@
       '<line class="vis" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"/>' +
       '<line class="alvo-clique" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"/></g>';
   });
-  h += '<rect x="196" y="170" width="168" height="62" rx="12" fill="#050608"/><text x="280" y="192" fill="#fff" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700">Switch</text>';
+  h += '<rect x="196" y="170" width="168" height="62" rx="12" fill="#050608"/><text x="280" y="192" fill="#fff" text-anchor="middle" font-family="Archivo, sans-serif" font-size="15" font-weight="700">Switch</text>';
   PORTAS_X.forEach((x, k) => { h += '<rect x="' + (x - 9) + '" y="' + (PORTA_Y - 6) + '" width="18" height="12" rx="2" fill="#1f2a44" stroke="#3d5a9e"/><circle class="led on" data-led="' + k + '" cx="' + x + '" cy="223" r="4"/>'; });
   PCS.forEach((p, i) => {
     const topo = p.y < 200;
     h += '<g transform="translate(' + (p.x - 48) + "," + (p.y - 34) + ')">' +
       '<rect width="96" height="62" rx="8" fill="#050608"/><rect class="tela-pc" data-tela="' + i + '" x="7" y="7" width="82" height="44" rx="4" fill="#2f63e0"/>' +
       '<rect x="40" y="62" width="16" height="9" fill="#050608"/><rect x="26" y="71" width="44" height="6" rx="3" fill="#050608"/>' +
-      '<text x="48" y="35" fill="#fff" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="700">' + p.nome + "</text></g>" +
+      '<text x="48" y="35" fill="#fff" text-anchor="middle" font-family="Archivo, sans-serif" font-size="17" font-weight="700">' + p.nome + "</text></g>" +
       '<text x="' + p.x + '" y="' + (topo ? p.y - 44 : p.y + 64) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#0b2a6f">' + p.ip + "</text>";
   });
   h += '<g id="pacote" style="display:none"><rect x="-13" y="-9" width="26" height="18" rx="3" fill="#fff" stroke="#050608" stroke-width="2.5"/><path id="pacote-ico" d="M-11 -7 L0 2 L11 -7" fill="none" stroke="#050608" stroke-width="2.5"/></g>';

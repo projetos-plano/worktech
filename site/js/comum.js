@@ -101,13 +101,13 @@
     P.lado.forEach((n, k) => { pos[n] = { x: 520, y: 140 + (k + 1) * 240 / (P.lado.length + 1), lado: "esquerda" }; });
     espaco(P.baixo.length > 3 ? 440 : 410, P.baixo.length > 3 ? 122 : 110, P.baixo.length).forEach((x, k) => { pos[P.baixo[k]] = { x: x, y: 430, lado: compacto ? "cima" : "baixo" }; });
     const caminho = "M40 90 H470 A50 50 0 0 1 520 140 V380 A50 50 0 0 1 470 430 H40";
-    let s = '<svg class="mapa" viewBox="0 0 600 520" role="img" aria-label="Percurso em U na quadra: começa no estande 1 e termina no 9">' +
+    let s = '<svg class="mapa" viewBox="0 0 600 520" role="group" aria-label="Percurso em U na quadra: começa no estande 1 e termina no 9">' +
       '<rect x="14" y="14" width="572" height="492" rx="6" fill="#0a1022" stroke="#22345e" stroke-width="2" pointer-events="none"/>' +
       '<g fill="none" stroke="#1a2a4f" stroke-width="2" pointer-events="none"><line x1="300" y1="14" x2="300" y2="506"/><circle cx="300" cy="260" r="58"/><rect x="14" y="190" width="70" height="140"/><rect x="516" y="190" width="70" height="140"/></g>' +
-      '<text x="270" y="266" text-anchor="middle" fill="#3d5a9e" font-family="Sora, sans-serif" font-size="18" font-weight="700">Quadra</text>' +
+      '<text x="270" y="266" text-anchor="middle" fill="#3d5a9e" font-family="Archivo, sans-serif" font-size="18" font-weight="700">Quadra</text>' +
       '<path d="' + caminho + '" fill="none" stroke="#2f63e0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<text x="40" y="64" fill="#9db8ff" font-family="Inter, sans-serif" font-size="15" font-weight="700">Entrada</text>' +
-      '<text x="40" y="' + (compacto ? 470 : 412) + '" fill="#9db8ff" font-family="Inter, sans-serif" font-size="15" font-weight="700">Saída</text>';
+      '<text x="40" y="64" fill="#9db8ff" font-family="Archivo, sans-serif" font-size="15" font-weight="700">Entrada</text>' +
+      '<text x="40" y="' + (compacto ? 470 : 412) + '" fill="#9db8ff" font-family="Archivo, sans-serif" font-size="15" font-weight="700">Saída</text>';
     s += setasPercurso(P, pos) + fileirasPcs(P);
     WT.estandes.forEach((e) => {
       const p = pos[e.n];
@@ -127,7 +127,7 @@
       // paradas em quadrado de canto levemente arredondado, no padrão dos botões do site
       const g = (prox ? '<rect class="pulso" x="' + (p.x - 33) + '" y="' + (p.y - 33) + '" width="66" height="66" rx="8" fill="none" stroke="#9db8ff" stroke-width="3"/>' : "") +
         '<rect class="parada" x="' + (p.x - 24) + '" y="' + (p.y - 24) + '" width="48" height="48" rx="6" data-cx="' + p.x + '" data-cy="' + p.y + '" fill="' + (feito ? "#2f63e0" : "#fff") + '" stroke="' + (feito ? "#fff" : "#2f63e0") + '" stroke-width="5"/>' +
-        '<text class="num" x="' + p.x + '" y="' + (p.y + 7) + '" text-anchor="middle" font-family="Sora, sans-serif" font-size="20" font-weight="800" fill="' + (feito ? "#fff" : "#050608") + '">' + e.n + "</text>" + rot;
+        '<text class="num" x="' + p.x + '" y="' + (p.y + 7) + '" text-anchor="middle" font-family="Archivo, sans-serif" font-size="20" font-weight="800" fill="' + (feito ? "#fff" : "#050608") + '">' + e.n + "</text>" + rot;
       s += o.links ? '<a href="estandes.html#estande-' + e.n + '" aria-label="Estande ' + e.n + ": " + esc(e.nome) + '">' + g + "</a>"
         : o.pistas ? '<g class="parada-g" data-n="' + e.n + '" tabindex="0" role="button" aria-label="Estande ' + e.n + ": " + esc(e.curto) + '">' + g + "</g>"
         : "<g>" + g + "</g>";
@@ -194,7 +194,7 @@
   window.WT_ICO_COMP = ICO_COMP;
   window.compartilharSite = async function () {
     const url = (WT.evento && WT.evento.site) || location.href.split(/[?#]/)[0].replace(/[^/]*$/, "");
-    const d = { title: "WorkTech · Colégio Plano", text: "Vem ver o WorkTech, a feira de tecnologia do Curso Técnico em Informática do Colégio Plano!", url: url };
+    const d = { title: "WorkTech | Colégio Plano", text: "Vem ver o WorkTech, a feira de tecnologia do Curso Técnico em Informática do Colégio Plano!", url: url };
     if (navigator.share) {
       try { await navigator.share(d); return; } catch (e) { if (e && e.name === "AbortError") return; }
     }
@@ -329,7 +329,7 @@
       tela.innerHTML =
         '<div class="eb-cena eb-miolo" data-n="1">' +
         '<img src="img/logo-plano.png" alt="Colégio Plano" width="262" height="102">' +
-        '<p class="eb-turmas"><span>Curso Técnico em Informática</span><i aria-hidden="true"> · </i><span>Turmas 07 - 08 - 09</span></p>' +
+        '<p class="eb-turmas"><span>Curso Técnico em Informática</span><i aria-hidden="true"> | </i><span>Turmas 07 - 08 - 09</span></p>' +
         '<h1>Work<span>Tech</span></h1>' +
         '<p class="eb-selo eb-anim" data-texto="Em breve">Em breve</p>' +
         '<p class="eb-texto">Um projeto de tecnologia dentro do Colégio Plano. Na quadra, os alunos do Curso Técnico em Informática vão montar 9 estandes para mostrar, de perto, a história dos computadores, redes, programação, bancos de dados, segurança, realidade virtual e inteligência artificial. Vai ter atividades para testar, passaporte para carimbar, parede de depoimentos e sorteio de brindes.</p>' +
