@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="img/icone180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -21,8 +21,7 @@
 html, body { height: 100%; }
 body { background: #050608; color: #fff; overflow: hidden; }
 .tl { --u: min(1vw, 1.78vh); position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background:
-  radial-gradient(60% 70% at 88% 12%, rgba(32, 72, 170, .28), transparent 70%),
-  radial-gradient(50% 60% at 0% 100%, rgba(11, 42, 111, .35), transparent 70%), #050608; }
+  #000; }
 .tl.sem-cursor { cursor: none; }
 .tl-topo { display: flex; align-items: center; justify-content: space-between; gap: 2em; padding: calc(var(--u) * 2.4) calc(var(--u) * 4); }
 .tl-topo img { height: calc(var(--u) * 5.2); width: auto; }
@@ -45,7 +44,7 @@ body { background: #050608; color: #fff; overflow: hidden; }
 }
 @keyframes tl-girar { 0%, 30% { transform: rotate(0); } 55%, 100% { transform: rotate(-90deg); } }
 @media (prefers-reduced-motion: reduce) { .tl-vire svg { animation: none; } }
-.tl-topo .tl-marca b { font: 800 calc(var(--u) * 2.4) var(--titulo); color: #fff; } .tl-topo .tl-marca b span { color: var(--azul-vivo); }
+.tl-topo .tl-marca b { font: 800 calc(var(--u) * 2.4) var(--titulo); color: #fff; } .tl-topo .tl-marca b span { color: #6b93ff; }
 .tl-palco { position: relative; padding: 0 calc(var(--u) * 6); display: grid; align-items: center; min-height: 0; overflow: hidden; }
 .tl-slide { transition: opacity .6s ease, transform .6s ease; }
 .tl-slide.saindo { opacity: 0; transform: translateY(calc(var(--u) * 1.2)); }
@@ -97,7 +96,7 @@ body { background: #050608; color: #fff; overflow: hidden; }
   <p class="tl-vire" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 9a9 9 0 0 1 4-6M21 15a9 9 0 0 1-4 6"/></svg>Vire o celular na horizontal para ver melhor</p>
   <main class="tl-palco">
     <div class="tl-slide" id="tl-slide" aria-live="polite">
-      <p class="tl-rotulo">Colégio Plano · Curso Técnico em Informática</p>
+      <p class="tl-rotulo">Colégio Plano | Curso Técnico em Informática</p>
       <h1 class="tl-h">Venha conhecer o mundo da informática de perto!</h1>
     </div>
   </main>
