@@ -4,7 +4,7 @@
    ========================================================== */
 :root {
   color-scheme: light;
-  --preto: #050608;
+  --preto: #000000;
   --preto2: #0d1016;
   --branco: #ffffff;
   --gelo: #f3f5f9;
@@ -19,16 +19,17 @@
   --erro: #c62828;
   --raio: 4px;
   --largura: 1240px;
-  --titulo: "Sora", "Segoe UI", system-ui, sans-serif;
-  --texto: "Inter", "Segoe UI", system-ui, sans-serif;
+  --titulo: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --texto: "Archivo", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", "Consolas", monospace;
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 84px; scroll-behavior: smooth; }
-body { margin: 0; background: var(--branco); color: var(--preto); font: 16px/1.6 var(--texto); overflow-x: clip; }
+body { margin: 0; background: var(--branco); color: var(--preto); font: 16px/1.6 var(--texto); font-stretch: 100%; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
 a { color: var(--azul); }
-h1, h2, h3, h4 { font-family: var(--titulo); line-height: 1.08; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1, h2, h3, h4 { font-family: var(--titulo); line-height: 1.04; margin: 0 0 .5em; letter-spacing: -.015em; font-weight: 800; font-stretch: 118%; }
+h1, h2 { font-weight: 900; font-stretch: 125%; letter-spacing: -.02em; }
 h1 { font-size: clamp(40px, 7vw, 84px); }
 h2 { font-size: clamp(30px, 4vw, 46px); }
 h3 { font-size: clamp(20px, 2vw, 24px); }
@@ -54,13 +55,13 @@ pre, .scroll { overflow-x: auto; }
 .cabeca p { max-width: 58ch; margin: 0; }
 
 /* ---------- topo ---------- */
-.topo { position: sticky; top: 0; z-index: 50; background: rgba(5, 6, 8, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha-esc); }
+.topo { position: sticky; top: 0; z-index: 50; background: rgba(0, 0, 0, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha-esc); }
 .topo .miolo { max-width: none; margin: 0; padding: 10px clamp(16px, 2.2vw, 32px); display: flex; align-items: center; gap: 20px; }
 .marca { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--branco); flex: none; transition: opacity .2s; }
 .marca:hover { opacity: .85; }
 .marca img { height: 46px; width: auto; }
-.marca span { font-family: var(--titulo); font-weight: 700; font-size: 18px; padding-left: 14px; border-left: 1px solid #2c3546; }
-.marca b { color: var(--azul-vivo); font-weight: 700; }
+.marca span { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; font-size: 18px; padding-left: 14px; border-left: 1px solid #2c3546; }
+.marca b { color: #6b93ff; font-weight: 800; }
 .menu { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; position: relative; }
 .menu a { position: relative; z-index: 1; color: #d6dcea; text-decoration: none; padding: 10px 16px; border-radius: 4px; font-weight: 500; font-size: 15px; transition: color .25s; }
 .menu a { border: 1px solid transparent; transition: background .2s, color .2s, border-color .2s; }
@@ -156,9 +157,6 @@ label { font-weight: 600; display: block; margin-bottom: 6px; }
 .capa-pagina h1 { font-size: clamp(32px, 4.6vw, 60px); max-width: 24ch; margin-bottom: 0; }
 .capa-pagina .lead { max-width: min(100%, 1100px); }
 .capa-pagina .lead { color: #d6dcea; }
-.capa-pagina::after { content: ""; position: absolute; inset: 0; background:
-  radial-gradient(800px 420px at 92% 10%, rgba(47, 99, 224, .28), transparent 60%),
-  linear-gradient(transparent 0 0); pointer-events: none; }
 .circuito { position: absolute; right: -40px; top: 0; height: 100%; width: min(620px, 60%); opacity: .5; pointer-events: none; }
 .trilha { font-size: 14px; color: var(--cinza-claro); margin-bottom: 10px; }
 .trilha a { color: var(--cinza-claro); }
