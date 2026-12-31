@@ -30,11 +30,11 @@ body { background: #050608; color: #fff; overflow: hidden; }
 .st-palco { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 calc(var(--u) * 6); min-height: 0; }
 .st-rotulo { font: 600 calc(var(--u) * 2) var(--texto); color: #8fb0ff; margin: 0 0 calc(var(--u) * 1); }
 .st-titulo { font: 800 calc(var(--u) * 3.8) / 1.05 var(--titulo); margin: 0 0 calc(var(--u) * 2.2); }
-.st-caixa { position: relative; width: min(100%, calc(var(--u) * 92)); padding: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 3.4); border-radius: 4px; flex: none; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .14); overflow: hidden; }
+.st-caixa { position: relative; width: min(100%, calc(var(--u) * 92)); padding: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 3.4); border-radius: 0; flex: none; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .14); overflow: hidden; }
 .st-caixa::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(47, 99, 224, .25), transparent); transform: translateX(-100%); }
 .st.girando .st-caixa::before { animation: varrer .9s linear infinite; }
 @keyframes varrer { to { transform: translateX(100%); } }
-.st-ordem { display: inline-block; font: 800 calc(var(--u) * 1.8) var(--titulo); background: var(--azul-vivo); border-radius: 4px; padding: calc(var(--u) * .5) calc(var(--u) * 1.8); margin-bottom: calc(var(--u) * 1.6); visibility: hidden; }
+.st-ordem { display: inline-block; font: 800 calc(var(--u) * 1.8) var(--titulo); background: var(--azul-vivo); border-radius: 0; padding: calc(var(--u) * .5) calc(var(--u) * 1.8); margin-bottom: calc(var(--u) * 1.6); visibility: hidden; }
 .st.revelado .st-ordem { visibility: visible; }
 .st-nome { font: 800 calc(var(--u) * 7.6) / 1.05 var(--titulo); letter-spacing: -.02em; min-height: 1.1em; overflow-wrap: anywhere; }
 .st.girando .st-nome { color: #c9d6ff; filter: blur(.4px); }
@@ -42,16 +42,16 @@ body { background: #050608; color: #fff; overflow: hidden; }
 @keyframes revelar { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 .st-curso { font: 600 calc(var(--u) * 2.4) var(--texto); color: #aab3c5; margin-top: calc(var(--u) * 1.2); min-height: 1.3em; }
 .st-confete { position: absolute; inset: 0; pointer-events: none; }
-.st-confete i { position: absolute; top: -10%; width: calc(var(--u) * .9); height: calc(var(--u) * 1.6); border-radius: 2px; animation: cair 2.6s ease-in forwards; }
+.st-confete i { position: absolute; top: -10%; width: calc(var(--u) * .9); height: calc(var(--u) * 1.6); border-radius: 0; animation: cair 2.6s ease-in forwards; }
 @keyframes cair { to { transform: translateY(130vh) rotate(720deg); opacity: .2; } }
 .st-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 1); margin-top: calc(var(--u) * 2.2); max-height: calc(var(--u) * 8); overflow: hidden; max-width: calc(var(--u) * 120); }
-.st-lista span { font: 600 calc(var(--u) * 1.5) var(--texto); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 4px; padding: calc(var(--u) * .5) calc(var(--u) * 1.4); }
+.st-lista span { font: 600 calc(var(--u) * 1.5) var(--texto); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 0; padding: calc(var(--u) * .5) calc(var(--u) * 1.4); }
 .st-lista b { color: #8fb0ff; margin-right: .4em; }
 .st-base { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: calc(var(--u) * 2) calc(var(--u) * 4) calc(var(--u) * 2.6); }
 .st-estado { font: 600 calc(var(--u) * 1.4) var(--texto); color: #8a93a6; }
 .st-ctrl { display: flex; gap: 8px; transition: opacity .4s; }
 .st.quieto .st-ctrl { opacity: 0; pointer-events: none; }
-.st-ctrl button, .st-ctrl a { min-height: 44px; padding: 0 14px; border-radius: 4px; border: 1px solid #2c3546; background: rgba(5, 6, 8, .7); color: #fff; font: 600 15px var(--texto); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.st-ctrl button, .st-ctrl a { min-height: 44px; padding: 0 14px; border-radius: 0; border: 1px solid #2c3546; background: rgba(5, 6, 8, .7); color: #fff; font: 600 15px var(--texto); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
 @media (prefers-reduced-motion: reduce) { .st-confete { display: none; } }
 </style>
 
