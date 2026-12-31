@@ -332,34 +332,34 @@
         '<p class="eb-turmas"><span>Curso Técnico em Informática</span><i aria-hidden="true"> | </i><span>Turmas 07 - 08 - 09</span></p>' +
         '<h1>Work<span>Tech</span></h1>' +
         '<p class="eb-selo eb-anim" data-texto="Em breve">Em breve</p>' +
-        '<p class="eb-texto">Um projeto de tecnologia dentro do Colégio Plano. Na quadra, os alunos do Curso Técnico em Informática vão montar 9 estandes para mostrar, de perto, a história dos computadores, redes, programação, bancos de dados, segurança, realidade virtual e inteligência artificial. Vai ter atividades para testar, passaporte para carimbar, parede de depoimentos e sorteio de brindes.</p>' +
+        '<p class="eb-texto">Um projeto de tecnologia dentro do Colégio Plano. Na quadra, os alunos do Curso Técnico em Informática vão montar 9 estandes para mostrar, de perto, a história dos computadores, redes, programação, bancos de dados, segurança, realidade virtual e inteligência artificial. Vai ter atividades para testar, passaporte para carimbar, parede de depoimentos e sorteio de brindes</p>' +
         '<div class="eb-contador" aria-live="off"><div><b id="eb-d" data-u="d">0</b><span>dias</span></div><div><b id="eb-h" data-u="h">00</b><span>horas</span></div><div><b id="eb-m" data-u="m">00</b><span>minutos</span></div><div><b id="eb-s" data-u="s">00</b><span>segundos</span></div>' +
         '<button type="button" class="eb-recarregar" id="eb-recarregar" hidden title="Recarregar a página para ver se o site já foi liberado" aria-label="Recarregar a página"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span>recarregar</span></button></div>' +
-        '<p class="eb-local">Na quadra do Colégio Plano.</p>' +
+        '<p class="eb-local">Na quadra do Colégio Plano</p>' +
         '<p class="eb-data eb-anim" id="eb-data"></p>' +
         "</div>" +
         '<div class="eb-cena eb-passos" data-n="2" hidden>' +
         "<h2>Como funciona a visita</h2>" +
         '<div class="eb-passos-corpo">' +
         '<ol class="eb-passos-lista">' +
-        "<li><b>1</b><div><h3>Siga os números</h3><p>O percurso começa no Estande 01 e termina no 09, em forma de U pela quadra.</p></div></li>" +
-        "<li><b>2</b><div><h3>Veja e teste</h3><p>Em cada estande os alunos mostram equipamentos e propõem uma atividade rápida.</p></div></li>" +
-        "<li><b>3</b><div><h3>Participe das dinâmicas</h3><p>Entre nas atividades do dia e concorra a brindes.</p></div></li>" +
-        "<li><b>4</b><div><h3>Carimbe o passaporte</h3><p>Marque cada estande visitado e complete o percurso.</p></div></li>" +
+        "<li><b>1</b><div><h3>Siga os números</h3><p>O percurso começa no Estande 01 e termina no 09, em forma de U pela quadra</p></div></li>" +
+        "<li><b>2</b><div><h3>Veja e teste</h3><p>Em cada estande os alunos mostram equipamentos e propõem uma atividade rápida</p></div></li>" +
+        "<li><b>3</b><div><h3>Participe das dinâmicas</h3><p>Entre nas atividades do dia e concorra a brindes</p></div></li>" +
+        "<li><b>4</b><div><h3>Carimbe o passaporte</h3><p>Marque cada estande visitado e complete o percurso</p></div></li>" +
         "</ol>" +
         '<figure class="eb-mapa"><div class="eb-mapa-segredo">' + mapaSecreto() + "</div></figure>" +
         "</div></div>" +
         '<div class="eb-cena eb-c2" data-n="3" hidden>' +
-        '<div class="eb-c2-cab"><h2>Participe do WorkTech</h2><p class="eb-celular">' + CELULAR + '<span><b>Abra no celular durante a visita.</b> No dia do evento, tudo isso vai funcionar direto no seu telefone.</span></p></div>' +
+        '<div class="eb-c2-cab"><h2>Participe do WorkTech</h2><p class="eb-celular">' + CELULAR + '<span><b>Abra no celular durante a visita</b> No dia do evento, tudo isso vai funcionar direto no seu telefone</span></p></div>' +
         '<div class="eb-cartoes">' +
-        '<div class="eb-cartao principal"><h3>Passaporte</h3><p>Carimbe cada estande, veja no mapa o que falta e baixe a imagem para compartilhar.</p></div>' +
-        '<div class="eb-cartao principal"><h3>Parede de depoimentos</h3><p>Terminou o percurso? Conte o que você mais gostou no WorkTech.</p></div>' +
-        '<div class="eb-cartao principal"><h3>Sorteio de brindes</h3><p>Faça a sua inscrição e acompanhe os sorteados.</p></div>' +
+        '<div class="eb-cartao principal"><h3>Passaporte</h3><p>Carimbe cada estande, veja no mapa o que falta e baixe a imagem para compartilhar</p></div>' +
+        '<div class="eb-cartao principal"><h3>Parede de depoimentos</h3><p>Terminou o percurso? Conte o que você mais gostou no WorkTech</p></div>' +
+        '<div class="eb-cartao principal"><h3>Sorteio de brindes</h3><p>Faça a sua inscrição e acompanhe os sorteados</p></div>' +
         "</div>" +
         "</div>" +
         '<div class="eb-cena eb-c3" data-n="4" hidden>' +
         "<h2>Venha ver de perto, testar e aprender!</h2>" +
-        '<p class="eb-quando"><span id="eb-dia"></span>, na quadra do Colégio Plano.</p>' +
+        '<p class="eb-quando"><span id="eb-dia"></span>, na quadra do Colégio Plano</p>' +
         '<div class="eb-contador eb-contador-c4" aria-live="off"><div><b data-u="d">0</b><span>dias</span></div><div><b data-u="h">00</b><span>horas</span></div><div><b data-u="m">00</b><span>minutos</span></div><div><b data-u="s">00</b><span>segundos</span></div>' +
         '<button type="button" class="eb-recarregar" hidden title="Recarregar a página para ver se o site já foi liberado" aria-label="Recarregar a página"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span>recarregar</span></button></div>' +
         '<div class="eb-acoes">' +
@@ -456,7 +456,7 @@
   }
 
   function janelaEstandes(miolo) {
-    miolo.innerHTML = '<p class="eb-j-selo">Em breve</p><h2>O percurso do WorkTech</h2><p class="eb-j-sub">Nove estandes em U pela quadra. Toque em um número para uma pista do que vem por aí.</p>' +
+    miolo.innerHTML = '<p class="eb-j-selo">Em breve</p><h2>O percurso do WorkTech</h2><p class="eb-j-sub">Nove estandes em U pela quadra. Toque em um número para uma pista do que vem por aí</p>' +
       '<div class="eb-j-mapa">' + mapaPercurso({ pistas: true }) + '<div class="eb-balao" role="status" hidden></div></div>';
     const caixa = $(".eb-j-mapa", miolo), balao = $(".eb-balao", miolo);
     const mostrar = (gEl) => {
@@ -484,7 +484,7 @@
 
   /* A apresentação é o próprio modo telão, numa moldura 16:9 dentro da janela */
   function janelaApresentacao(miolo) {
-    miolo.innerHTML = '<p class="eb-j-selo">Em breve</p><h2>A apresentação do WorkTech</h2><p class="eb-j-sub">É o que vai passar no telão da quadra no dia do evento.</p>' +
+    miolo.innerHTML = '<p class="eb-j-selo">Em breve</p><h2>A apresentação do WorkTech</h2><p class="eb-j-sub">É o que vai passar no telão da quadra no dia do evento</p>' +
       '<p class="eb-vire"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="0"/><path d="M3 9a9 9 0 0 1 4-6M21 15a9 9 0 0 1-4 6"/></svg>Vire o celular na horizontal para ver melhor</p>' +
       '<div class="eb-j-tela"><iframe src="telao.html?embutido" title="Apresentação do WorkTech" allow="fullscreen" allowfullscreen></iframe></div>';
   }
@@ -493,7 +493,7 @@
     miolo.innerHTML = '<div class="eb-pp">' +
       '<figure class="eb-pp-fone"><div class="story" id="eb-story"></div><figcaption>Assim o seu passaporte fica nos stories</figcaption></figure>' +
       '<div class="eb-pp-texto"><p class="eb-j-selo">Em breve</p><h2>Seu passaporte do WorkTech</h2>' +
-      "<p>No dia do evento, marque cada estande que você visitar, coloque o seu nome e baixe a imagem do seu passaporte. Depois é só compartilhar no Instagram, no WhatsApp e nas suas redes sociais.</p>" +
+      "<p>No dia do evento, marque cada estande que você visitar, coloque o seu nome e baixe a imagem do seu passaporte. Depois é só compartilhar no Instagram, no WhatsApp e nas suas redes sociais</p>" +
       '<div class="eb-pp-demo" aria-hidden="true"><div class="eb-pp-carimbos">' + WT.estandes.map((e) => "<span data-c=\"" + e.n + "\">" + e.n + "</span>").join("") + "</div>" +
       '<div class="eb-pp-linha"><span class="eb-pp-nome"><i></i></span><span class="eb-pp-baixar">Baixar meu passaporte</span></div>' +
       '<span class="eb-pp-dedo"></span></div>' +
@@ -513,7 +513,7 @@
     const rodada = () => {
       vis = []; nomeEl.textContent = ""; baixar.classList.remove("pronto");
       $$("[data-c]", demo).forEach((c) => c.classList.remove("feito"));
-      passo.textContent = "1. Passou por um estande? Toque no número dele.";
+      passo.textContent = "1. Passou por um estande? Toque no número dele";
       pintar();
       let t = 500;
       WT.estandes.forEach((e) => {
@@ -522,12 +522,12 @@
         depois(t + 320, () => { $('[data-c="' + n + '"]', demo).classList.add("feito"); vis = vis.concat(n); pintar(); });
         t += 720;
       });
-      depois(t, () => { passo.textContent = "2. Coloque o seu nome na imagem."; apontar($(".eb-pp-nome", demo)); });
+      depois(t, () => { passo.textContent = "2. Coloque o seu nome na imagem"; apontar($(".eb-pp-nome", demo)); });
       t += 400;
       Array.from(NOME).forEach((ch, i) => { depois(t + i * 120, () => { nomeEl.textContent = NOME.slice(0, i + 1); }); });
       t += NOME.length * 120 + 150;
       depois(t, pintar);
-      depois(t + 400, () => { passo.textContent = "3. Baixe a imagem e compartilhe nas suas redes."; apontar(baixar); baixar.classList.add("pronto"); });
+      depois(t + 400, () => { passo.textContent = "3. Baixe a imagem e compartilhe nas suas redes"; apontar(baixar); baixar.classList.add("pronto"); });
       depois(t + 3600, rodada);
     };
     carregarScript("js/logo64.js", () => window.WT_LOGO || window.PassaporteImg)
@@ -538,7 +538,7 @@
         if (calmo) {
           vis = WT.estandes.map((e) => e.n); nomeEl.textContent = NOME; baixar.classList.add("pronto");
           $$("[data-c]", demo).forEach((c) => c.classList.add("feito"));
-          passo.textContent = "Marque os estandes, coloque o seu nome e baixe a imagem para compartilhar.";
+          passo.textContent = "Marque os estandes, coloque o seu nome e baixe a imagem para compartilhar";
           pintar(); return;
         }
         rodada();
