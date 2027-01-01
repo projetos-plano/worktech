@@ -69,6 +69,7 @@ table.adm-tab th { font-size: 13px; color: var(--cinza); }
 .situacao-site.aberto { border-left-color: var(--azul); color: var(--azul); } .situacao-site.fechado { border-left-color: var(--preto); }
 .dia-evento { display: flex; align-items: center; gap: 8px; flex: none; }
 .dia-evento input { width: 64px; text-align: center; }
+.seletor-adm { min-height: 40px; padding: 0 12px; border: 1px solid var(--linha, #c9d1e0); background: var(--branco, #fff); color: inherit; font: inherit; font-weight: 600; border-radius: 0; }
 .interruptor { position: relative; width: 52px; height: 28px; flex: none; }
 .interruptor input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
 .interruptor i { position: absolute; inset: 0; border-radius: 0; background: #c4cbd8; transition: background .2s; }
@@ -171,6 +172,7 @@ table.adm-tab th { font-size: 13px; color: var(--cinza); }
         <div class="chave"><div><b>Inscrições do sorteio abertas</b></div><label class="interruptor"><input type="checkbox" id="c-inscricoes" aria-label="Inscrições do sorteio abertas"><i></i></label></div>
         <div class="chave"><div><b>Mostrar a Montagem relâmpago</b></div><label class="interruptor"><input type="checkbox" id="c-montagem" aria-label="Mostrar a Montagem relâmpago"><i></i></label></div>
         <div class="chave"><div><b>Mostrar as Perguntas rápidas</b></div><label class="interruptor"><input type="checkbox" id="c-perguntas" aria-label="Mostrar as Perguntas rápidas"><i></i></label></div>
+        <div class="chave"><div><b>Modelo da imagem do passaporte</b></div><select id="c-modelo" class="seletor-adm" aria-label="Modelo da imagem do passaporte"><option value="normal">Modelo normal</option><option value="circuitos">Modelo com circuitos</option></select></div>
         <div class="chave"><div><b>Dia do evento</b></div>
           <div class="dia-evento"><input type="text" id="c-dia" maxlength="2" inputmode="numeric" aria-label="Dia do evento"><span>de abril</span><button class="botao escuro mini" type="button" id="c-dia-salvar">Salvar dia</button></div></div>
         </div>
