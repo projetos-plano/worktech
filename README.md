@@ -30,7 +30,7 @@ O site é estático e fica no GitHub Pages. A Parede de depoimentos usa o **Fire
 * Filtro de palavrões, ofensas e termos sexuais, inclusive disfarçados, no texto e no nome: roda na página (`site/js/moderacao.js`) e no servidor (`firebase/firestore.rules`), com a mesma lista.
 * Um bilhete a cada 30 segundos por aparelho, links bloqueados, denúncia com 3 votos para esconder.
 * Sorteio de brindes: o visitante se inscreve (nome completo, curso, telefone e autorização) e o moderador sorteia; ninguém é sorteado duas vezes e o telefone só o moderador vê.
-* Página do moderador (`admin.html`, link discreto no rodapé): login com email e senha (moderador é quem tem o documento `moderadores/{uid}` no Firestore; nenhum email no código), até 4 aparelhos ao mesmo tempo, sorteio, moderação da parede, configurações, liberação do site, painel de minigames (enquanto estiver fechado, a tela Em breve reveza quatro cenas com contador e efeito de bug).
+* Página do moderador (`a0.html`, link discreto no rodapé): login com email e senha (moderador é quem tem o documento `moderadores/{uid}` no Firestore; nenhum email no código), até 4 aparelhos ao mesmo tempo, sorteio, moderação da parede, configurações, liberação do site, painel de minigames (enquanto estiver fechado, a tela Em breve reveza quatro cenas com contador e efeito de bug).
 * Passo a passo e teste de segurança: `firebase/LEIA-ME.md`.
 * Os arquivos do Firebase ficam em `site/js/vendor/` (versão 10.12.2), sem depender de outro servidor.
 
@@ -38,7 +38,7 @@ O site é estático e fica no GitHub Pages. A Parede de depoimentos usa o **Fire
 
 ```
 site/
-  index.html, estandes.html, atividades.html, evento.html, telao.html, admin.html
+  index.html, estandes.html, atividades.html, evento.html, telao.html, a0.html
   css/style.css        estilo geral (preto, branco e azul escuro)
   js/dados.js          conteúdo do evento
   js/comum.js          funções usadas por todas as páginas
