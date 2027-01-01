@@ -65,7 +65,7 @@ Com 3 denúncias, o bilhete fica invisível na parede.
 
 O certo é aparecer **RECUSOU (certo): permission-denied**. Se você colou um bilhete há menos de 30 segundos, espere um pouco antes, para o teste não ser recusado só pelo intervalo.
 
-## 3. Moderação (página admin.html)
+## 3. Moderação (página a0.html)
 
 * **Telão do sorteio:** o botão **Abrir o telão do sorteio** abre uma guia para o projetor (pode ser outro computador, sem login). Ao tocar em Sortear na moderação, o telão gira devagar por uns 10 segundos com nomes fictícios e famosos e revela o sorteado de verdade, com nome completo e curso.
 * **Sorteio:** botão Sortear (nunca repete pessoa nem telefone), telefones escondidos até tocar em "Mostrar telefones" (cuidado se a tela estiver no projetor), remover inscrição, copiar a lista para uma planilha e, depois do evento, **apagar todas as inscrições** (apaga os telefones também).
