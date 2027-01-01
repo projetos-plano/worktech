@@ -362,12 +362,14 @@ html.em-breve-ativo body > *:not(#em-breve) { visibility: hidden; }
 .eb-qr-comp:hover, .eb-qr-comp:focus-visible { border-color: #fff; background: rgba(255, 255, 255, .08); }
 .eb-qr-comp svg { width: 16px; height: 16px; flex: none; }
 /* telas menores: sem o QR Code (a pessoa já está no site), só o botão de compartilhar no canto */
-@media (max-width: 1099px), (max-height: 699px) {
+@media (max-width: 1099px), (max-height: 699px), (hover: none) and (pointer: coarse) {
   .eb-qr { grid-template-columns: auto; padding: 0; background: none; border: 0; }
+  .eb-qr { position: static; justify-self: center; align-self: start; margin-top: 4px; }
   .eb-qr img, .eb-qr-site { display: none; }
-  .eb-qr-comp { background: rgba(5, 6, 8, .85); min-height: 44px; }
+  .eb-qr-comp { background: transparent; min-height: 34px; padding: 0 12px; gap: 6px; font-size: 13px; font-weight: 600; color: #c9d3e8; border-color: rgba(255, 255, 255, .28); }
+  .eb-qr-comp svg { width: 14px; height: 14px; }
 }
-@media (max-width: 520px) { .eb-qr-comp span { display: none; } .eb-qr-comp { padding: 0 13px; } .eb-qr-comp svg { width: 20px; height: 20px; } }
+
 .eb-j-sub { color: #c9d3e8; margin: 0 0 18px; max-width: 60ch; }
 .eb-j-mapa { position: relative; max-width: 720px; margin: 0 auto; }
 .eb-j-mapa svg { width: 100%; height: auto; display: block; }
