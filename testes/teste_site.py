@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 URL = SITE.as_uri() + "/"
-PAGINAS = ["index", "estandes", "atividades", "evento", "telao", "admin", "sorteio_telao"]
+PAGINAS = ["index", "estandes", "atividades", "evento", "telao", "a0", "sorteio_telao"]
 resultados = []
 
 
@@ -451,7 +451,7 @@ def rodar():
             c4.close()
 
         # moderador
-        m1 = ctx2.new_page(); m1.goto(URL + "admin.html")
+        m1 = ctx2.new_page(); m1.goto(URL + "a0.html")
         checar("moderador: página fora dos buscadores", m1.locator('meta[name="robots"][content*="noindex"]').count() == 1)
         checar("moderador: sem Primeiro acesso no site", m1.locator("#adm-ir-cadastro, #adm-cadastro").count() == 0)
         # quem modera é quem tem o documento moderadores/{uid} (aqui, o "moderador" do Firebase falso)
@@ -468,20 +468,20 @@ def rodar():
         m1.click("#s-ver-tel")
         checar("moderador: mostra os telefones quando pede", "(38) 99999 8888" in m1.inner_text("#t-inscritos"))
         checar("moderador: o e-mail não aparece no topo, só o Sair", "@" not in m1.inner_text("#adm-quem") and m1.is_visible("#adm-sair"))
-        m2 = ctx2.new_page(); m2.goto(URL + "admin.html")
+        m2 = ctx2.new_page(); m2.goto(URL + "a0.html")
         m2.fill("#adm-mail", "moderador@exemplo.com"); m2.fill("#adm-senha", "senha-de-teste")
         m2.click('#adm-login button[type="submit"]')
         m2.wait_for_function("!document.querySelector('#adm-painel').classList.contains('oculto')", timeout=5000)
         checar("moderador: um segundo aparelho também entra", True)
         extras = []
         for _ in range(2):
-            mx = ctx2.new_page(); mx.goto(URL + "admin.html")
+            mx = ctx2.new_page(); mx.goto(URL + "a0.html")
             mx.fill("#adm-mail", "moderador@exemplo.com"); mx.fill("#adm-senha", "senha-de-teste")
             mx.click('#adm-login button[type="submit"]')
             mx.wait_for_function("!document.querySelector('#adm-painel').classList.contains('oculto')", timeout=5000)
             extras.append(mx)
         checar("moderador: o terceiro e o quarto aparelho também entram", len(extras) == 2)
-        m3 = ctx2.new_page(); m3.goto(URL + "admin.html")
+        m3 = ctx2.new_page(); m3.goto(URL + "a0.html")
         m3.fill("#adm-mail", "moderador@exemplo.com"); m3.fill("#adm-senha", "senha-de-teste")
         m3.click('#adm-login button[type="submit"]')
         m3.wait_for_function("document.querySelector('#adm-msg').textContent.includes('4 aparelhos')", timeout=5000)
@@ -620,7 +620,7 @@ def rodar():
         c5 = nav.new_context(); c5.route("**/fonts.*/**", lambda r: r.abort())
         c5.route("**/vendor/firebase-app-compat.js", lambda r: r.fulfill(body=falso, content_type="application/javascript"))
         c5.route("**/vendor/firebase-*-compat.js", lambda r: r.fulfill(body="", content_type="application/javascript") if "app-compat" not in r.request.url else r.fallback())
-        c = c5.new_page(); c.goto(URL + "admin.html")
+        c = c5.new_page(); c.goto(URL + "a0.html")
         c.evaluate("localStorage.setItem('fb_contas', JSON.stringify({ 'outra@pessoa.com': 'OutraSenha1' }))")
         c.fill("#adm-mail", "outra@pessoa.com"); c.fill("#adm-senha", "OutraSenha1"); c.click('#adm-login button[type="submit"]')
         c.wait_for_function("document.querySelector('#adm-msg').textContent.includes('não tem acesso')", timeout=5000)
@@ -636,13 +636,13 @@ def rodar():
         checar("nenhum e-mail de verdade nos arquivos do projeto", sem_email)
 
         # sorteio manual, sem login
-        pg.goto(URL + "admin.html")
+        pg.goto(URL + "a0.html")
         pg.click("#adm-so-manual")
         pg.fill("#sort-nomes", "Ana\nBia\nCaio")
         for _ in range(3):
             pg.click("#sort-ir"); pg.wait_for_timeout(2200)
         checar("sorteio manual: 3 sorteados sem repetir, sem precisar de login", pg.locator("#sort-hist span").count() == 3)
-        checar("rodapé: link discreto para a moderação", pg.goto(URL + "index.html") and pg.locator(".rodape a.acesso-discreto[href='admin.html']").count() == 1)
+        checar("rodapé: link discreto para a moderação", pg.goto(URL + "index.html") and pg.locator(".rodape a.acesso-discreto[href='a0.html']").count() == 1)
 
         # 5d. Configuração lida nas outras páginas (chamada simples ao Firestore, simulada)
         c6 = nav.new_context(viewport={"width": 1366, "height": 900}); c6.route("**/fonts.*/**", lambda r: r.abort())
@@ -737,7 +737,7 @@ def rodar():
         checar("em breve: mini bugs aparecem de vez em quando durante a exibição", True)
         p7.goto(URL + "index.html"); p7.wait_for_timeout(300)
         checar("site fechado: na volta, a tela já vem fechada antes de carregar (sem piscar)", p7.evaluate("document.documentElement.classList.contains('em-breve-ativo')"))
-        for pag in ["admin", "sorteio_telao", "telao"]:
+        for pag in ["a0", "sorteio_telao", "telao"]:
             p7.goto(URL + pag + ".html"); p7.wait_for_timeout(600)
             checar("site fechado: " + pag + " continua abrindo", p7.locator("#em-breve").count() == 0)
         c7.close()
