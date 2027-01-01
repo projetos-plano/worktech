@@ -277,7 +277,7 @@
     const texto = $("#c-dia").value.trim();
     const dia = Number(texto);
     if (!/^[0-9]{1,2}$/.test(texto) || !(dia === 0 || (dia >= 1 && dia <= 31))) { avisar($("#c-msg"), "Use 00 (data a definir) ou um dia de 1 a 31.", "erro"); return; }
-    db.collection("config").doc("site").set({
+    const dados = {
       paredeAberta: $("#c-parede").checked, inscricoesAbertas: $("#c-inscricoes").checked,
       montagemVisivel: $("#c-montagem").checked, perguntasVisiveis: $("#c-perguntas").checked, dia: dia,
       siteLiberado: $("#c-liberado").checked,
@@ -285,6 +285,12 @@
       modeloPassaporte: $("#c-modelo").value === "circuitos" ? "circuitos" : "normal",
       previaEstandes: $("#c-prev-estandes").checked, previaPassaporte: $("#c-prev-passaporte").checked, previaApresentacao: $("#c-prev-apresentacao").checked,
       minigames: Object.fromEntries($$("[data-mg]").map((x) => [x.dataset.mg, x.checked]))
+    };
+    const ref = db.collection("config").doc("site");
+    // se as regras publicadas ainda não conhecem o modelo do passaporte, salva o resto sem ele
+    ref.set(dados).catch((erro) => {
+      const semModelo = Object.assign({}, dados); delete semModelo.modeloPassaporte;
+      return ref.set(semModelo).then(() => { if (dados.modeloPassaporte === "circuitos") throw erro; });
     }).then(() => { avisar($("#c-msg"), "Salvo. Já vale para todos (quem estiver com a página aberta vê ao recarregar).", "ok"); avisar($("#l-msg"), "Salvo.", "ok"); avisar($("#mg-msg"), "Salvo. Já vale para todos.", "ok"); })
       .catch(() => { ["#c-msg", "#l-msg", "#mg-msg"].forEach((id) => avisar($(id), "Não foi possível salvar. Confira se as regras novas foram publicadas.", "erro")); });
   }
