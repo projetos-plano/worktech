@@ -174,12 +174,12 @@ service cloud.firestore {
     match /config/site {
       allow read: if true;
       allow write: if moderador()
-        && request.resource.data.keys().hasOnly(['paredeAberta', 'inscricoesAbertas', 'montagemVisivel', 'perguntasVisiveis', 'dia', 'siteLiberado', 'botaoRecarregar', 'previaEstandes', 'previaPassaporte', 'previaApresentacao', 'minigames'])
+        && request.resource.data.keys().hasOnly(['paredeAberta', 'inscricoesAbertas', 'montagemVisivel', 'perguntasVisiveis', 'dia', 'siteLiberado', 'botaoRecarregar', 'modeloPassaporte', 'previaEstandes', 'previaPassaporte', 'minigames'])
         && request.resource.data.get('siteLiberado', true) is bool
         && request.resource.data.get('botaoRecarregar', false) is bool
+        && request.resource.data.get('modeloPassaporte', 'normal') in ['normal', 'circuitos']
         && request.resource.data.get('previaEstandes', false) is bool
         && request.resource.data.get('previaPassaporte', false) is bool
-        && request.resource.data.get('previaApresentacao', false) is bool
         && request.resource.data.get('minigames', {}) is map
         && request.resource.data.get('minigames', {}).keys().hasOnly(['binario', 'algoritmo', 'bancada', 'rede', 'tradutor', 'phishing', 'item'])
         && request.resource.data.get('minigames', {}).get('binario', true) is bool
