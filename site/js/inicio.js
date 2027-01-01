@@ -9,7 +9,7 @@
     const desenhar = () => {
       pp.innerHTML = WT.estandes.map((e) => '<button type="button" data-pp="' + e.n + '" aria-pressed="' + vis.includes(e.n) + '" title="' + esc(e.nome) + '" aria-label="Estande ' + e.n + ": " + esc(e.nome) + '">' + e.n + "</button>").join("");
       const n = vis.length, total = WT.estandes.length;
-      $("#pp-conta").textContent = n === total ? "Percurso completo! Você visitou os 9 estandes." : n + " de " + total + " estandes visitados";
+      $("#pp-conta").textContent = n === total ? "Percurso completo! Você visitou os 9 estandes" : n + " de " + total + " estandes visitados";
       $("#pp-barra").style.width = (n / total * 100) + "%";
       PassaporteImg.story($("#pp-story"), vis, $("#pp-nome").value);
     };
@@ -30,9 +30,9 @@
     campoNome.addEventListener("input", () => PassaporteImg.story($("#pp-story"), vis, campoNome.value));
     $("#pp-baixar").addEventListener("click", () => {
       const nome = campoNome.value.trim();
-      if (nome && !PassaporteImg.nomeSeguro(nome)) { msg.className = "msg erro"; msg.textContent = "Esse nome não pode ir na imagem. Escreva o seu nome de verdade."; return; }
-      try { PassaporteImg.baixar(vis, nome); msg.className = "msg ok"; msg.textContent = "Imagem gerada! Agora é só compartilhar."; }
-      catch (e) { msg.className = "msg erro"; msg.textContent = "Este navegador não conseguiu gerar a imagem."; }
+      if (nome && !PassaporteImg.nomeSeguro(nome)) { msg.className = "msg erro"; msg.textContent = "Esse nome não pode ir na imagem. Escreva o seu nome de verdade"; return; }
+      try { PassaporteImg.baixar(vis, nome); msg.className = "msg ok"; msg.textContent = "Imagem gerada! Agora é só compartilhar"; }
+      catch (e) { msg.className = "msg erro"; msg.textContent = "Este navegador não conseguiu gerar a imagem"; }
     });
     PassaporteImg.pronto.then(desenhar);
     desenhar();
