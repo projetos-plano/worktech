@@ -271,7 +271,7 @@
     const [ano, mes] = WT.evento.data.split("-");
     WT.evento.data = ano + "-" + mes + "-" + String(dia || diaPadrao).padStart(2, "0");
     WT.evento.dataTexto = (dia === 0 ? "00" : dia) + " de " + WT.evento.mesTexto;
-    WT.config = { dia: dia, montagemVisivel: c.montagemVisivel !== false, perguntasVisiveis: c.perguntasVisiveis !== false, siteLiberado: c.siteLiberado !== false, botaoRecarregar: c.botaoRecarregar === true, previaEstandes: c.previaEstandes === true, previaPassaporte: c.previaPassaporte === true, previaApresentacao: c.previaApresentacao === true, minigames: (c.minigames && typeof c.minigames === "object") ? c.minigames : {} };
+    WT.config = { dia: dia, montagemVisivel: c.montagemVisivel !== false, perguntasVisiveis: c.perguntasVisiveis !== false, siteLiberado: c.siteLiberado !== false, botaoRecarregar: c.botaoRecarregar === true, modeloPassaporte: c.modeloPassaporte === "circuitos" ? "circuitos" : "normal", previaEstandes: c.previaEstandes === true, previaPassaporte: c.previaPassaporte === true, previaApresentacao: c.previaApresentacao === true, minigames: (c.minigames && typeof c.minigames === "object") ? c.minigames : {} };
     $$("[data-dia]").forEach((el) => { el.textContent = WT.evento.dataTexto; });
     $$("[data-config]").forEach((el) => { el.hidden = WT.config[el.dataset.config] === false; });
     // minigames desligados na moderação somem (seção, atalhos e links), inclusive dos que aparecem depois
@@ -692,6 +692,7 @@
       if (f.perguntasVisiveis) c.perguntasVisiveis = f.perguntasVisiveis.booleanValue;
       if (f.siteLiberado) c.siteLiberado = f.siteLiberado.booleanValue;
       if (f.botaoRecarregar) c.botaoRecarregar = f.botaoRecarregar.booleanValue;
+      if (f.modeloPassaporte) c.modeloPassaporte = f.modeloPassaporte.stringValue;
       if (f.previaEstandes) c.previaEstandes = f.previaEstandes.booleanValue;
       if (f.previaPassaporte) c.previaPassaporte = f.previaPassaporte.booleanValue;
       if (f.previaApresentacao) c.previaApresentacao = f.previaApresentacao.booleanValue;
